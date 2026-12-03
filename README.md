@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <sub>Free · open source · no account · your images never leave your browser</sub>
+  <sub>Free · open source · no account · no Squish server</sub>
 </p>
 
 ---
@@ -111,7 +111,7 @@ They're close enough to make good decisions with. They are not a bill. If you ne
 
 Also: squish is **not** trying to hide information from the model. If your screenshots are tiny text at 5px, squishing them harder will make them unreadable and the AI will miss stuff. That's why there's a before/after slider and a budget control. Use them.
 
-And no — it doesn't upload your pictures anywhere. There's no server. Everything happens in your browser. Images are kept in IndexedDB on your device so the workspace survives a popup close. OCR runs locally too.
+And no — Squish doesn't upload your pictures anywhere. There's no Squish server. Everything happens in your browser. Images are kept in IndexedDB on your device so the workspace survives a popup close. OCR runs locally too. The only upload is the finished collage you choose to paste into Claude, ChatGPT or Gemini — that part is between you and the provider.
 
 ### not here yet
 
@@ -126,7 +126,7 @@ I'd rather list these than pretend they exist.
 
 - **Free.** No account, no upsell, no "pro" tier hiding the good buttons.
 - **Open source.** MIT. Read every line, fork it, break it, fix it.
-- **Your pics stay on your device.** Nothing leaves your browser.
+- **Your pics stay on your device.** Squish has no server. The collage only goes somewhere when you paste it into a chat.
 - **Made by one person** at [Snippetz Labs](https://www.snippetz-labs.com). Not a startup. Not a growth team. Just a tool I wanted and couldn't find.
 
 If it saves you a few dollars of credits, that's the whole point. If it's broken, [open an issue](https://github.com/pulakit001/squish/issues) and I'll actually read it.

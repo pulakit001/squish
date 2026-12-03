@@ -21,8 +21,9 @@ Use:
 - Right-click an image or page for the Squish context menus.
 
 Privacy:
-- No server, no account, no tracking.
-- Images never leave your browser. OCR and HEIC conversion are local.
+- No Squish server, no account, no tracking.
+- Squish does not upload your images. OCR and HEIC conversion are local.
+- The finished collage is only uploaded when you paste it into a chat.
 
 Safari:
 Safari support is untested. The manifest is MV3 and can be converted with
