@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pulakit001/squish/releases/latest/download/squish-extension.zip"><b>Download Squish</b></a>
+  <a href="https://github.com/pulakit001/squish/releases/download/v1.1.2/squish-extension.zip"><b>Download Squish</b></a>
   &nbsp;·&nbsp;
   <a href="#install">Install</a>
   &nbsp;·&nbsp;
@@ -70,7 +70,7 @@ One image instead of five. Same information. A fraction of the pixels.
 
 Squish is not on the Chrome Web Store yet. The release zip is the same extension, loaded manually. It takes about 30 seconds.
 
-1. [Download `squish-extension.zip`](https://github.com/pulakit001/squish/releases/latest/download/squish-extension.zip).
+1. [Download `squish-extension.zip`](https://github.com/pulakit001/squish/releases/download/v1.1.2/squish-extension.zip).
 2. Unzip it.
 3. Open `chrome://extensions` and turn on **Developer mode**.
 4. Click **Load unpacked** and choose the unzipped `extension` folder (the one with `manifest.json` inside).
