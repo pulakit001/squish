@@ -8,7 +8,7 @@
 <p align="center">
   <b>Uploaded images eat your Claude and ChatGPT limits. Drop some pics in and I'll squish them into one.</b>
   <br>
-  Upload freely. Save up to <b>80% of your image tokens</b>.
+  Upload freely. Save up to <b>80% of your image tokens</b> — often more.
 </p>
 
 <p align="center">
@@ -32,9 +32,9 @@
 > squish stitches them into one collage first. One image instead of five. The AI still sees everything. You keep your credits.
 
 <p align="center">
-  <b>Upload your images freely. Pay for one image instead of many. Save up to 80% of your image tokens.</b>
+  <b>Upload your images freely. Pay for one image instead of many. Save up to 80% of your image tokens — often more.</b>
   <br>
-  <sub>Up to 80% fewer image tokens in our tests. Actual savings depend on the images and layout — token counts are estimates. <a href="#the-honest-part">Read the honest part</a>.</sub>
+  <sub>Up to 80% fewer image tokens in our tests, and some runs do better. Actual savings depend on the images and layout — token counts are estimates. <a href="#the-honest-part">Read the honest part</a>.</sub>
 </p>
 
 <p align="center">
@@ -48,7 +48,7 @@
 ## what it does
 
 - Drop in up to **12 images** — upload freely, then send one collage instead of a pile of uploads.
-- squish packs them into one tidy, numbered collage, saving up to **80% of your image tokens**.
+- squish packs them into one tidy, numbered collage, saving up to **80% of your image tokens** (often more).
 - Copy or download **one** image instead of a pile of them.
 - Paste that one image into Claude, ChatGPT or Gemini.
 - The AI still sees the same content. You just stop paying for a separate image upload for every screenshot.
@@ -70,7 +70,7 @@ So squish does the thing that actually matters:
 - It trims empty edges and downscales huge images before they reach the model.
 - It shows you the estimated before/after so you can decide how hard to squish.
 
-One image instead of five. Same pictures. Up to 80% fewer image tokens.
+One image instead of five. Same pictures. Up to 80% fewer image tokens — often more.
 
 ## install
 
