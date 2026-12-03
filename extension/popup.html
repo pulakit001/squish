@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Squish</title><link rel="stylesheet" href="popup.css"></head>
+<body data-mood="sleep">
+<a class="banner" href="https://www.snippetz-labs.com" target="_blank" rel="noopener noreferrer" aria-label="Built by the team at Snippetz Labs. Opens snippetz-labs.com in a new tab.">
+  <span class="banner-spark" aria-hidden="true">✦</span>
+  <span class="banner-text">Built by the team at <b>Snippetz&nbsp;Labs</b></span>
+  <svg class="banner-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<header>
+  <h1>squish</h1>
+  <div class="hdr-actions">
+    <button class="link" id="undo" hidden>undo</button>
+    <button class="link" id="clear" hidden>start over</button>
+  </div>
+</header>
+
+<div class="hello">
+  <svg class="mascot" id="mascot" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M9 41c0-17 9-29 23-29s23 12 23 29c0 9-7 13-23 13S9 50 9 41z" fill="#9ee6c0" stroke="#2d2438" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="19" cy="42" rx="4.5" ry="3.2" fill="#ff9ebb"/><ellipse cx="45" cy="42" rx="4.5" ry="3.2" fill="#ff9ebb"/>
+    <g class="e-open" fill="#2d2438"><circle cx="24" cy="35" r="3"/><circle cx="40" cy="35" r="3"/><circle cx="25" cy="34" r="1" fill="#fff"/><circle cx="41" cy="34" r="1" fill="#fff"/></g>
+    <g class="e-sleep" fill="none" stroke="#2d2438" stroke-width="2.6" stroke-linecap="round"><path d="M20 35q4 3 8 0"/><path d="M36 35q4 3 8 0"/></g>
+    <path class="m-flat" d="M29 44h6" fill="none" stroke="#2d2438" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="m-smile" d="M26 42q6 8 12 0z" fill="#2d2438" stroke="#2d2438" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse class="m-o" cx="32" cy="44" rx="3" ry="4" fill="#2d2438"/>
+    <path class="m-meh" d="M27 45q2.5-3 5 0t5 0" fill="none" stroke="#2d2438" stroke-width="2.4" stroke-linecap="round"/>
+    <text class="zz" x="46" y="14">z</text>
+  </svg>
+  <p class="bubble" id="bubble">zzz… drop some pics in and I’ll squish them into one!</p>
+</div>
+
+<label class="drop" id="drop">
+  <input type="file" id="file" accept="image/*" multiple hidden>
+  <span class="plus">+</span>
+  <span class="t-big"><b>Drop pics here</b><br>or click, or paste them</span>
+  <span class="t-small"><b>add more pics</b></span>
+  <span class="limit" id="limit">0/12</span>
+</label>
+
+<ul id="thumbs"></ul>
+
+<div class="loading" id="loading" hidden><span class="spin" aria-hidden="true"></span><span id="loadText">Reading pics…</span></div>
+
+<div class="stagewrap">
+  <div class="stage" id="stage"></div>
+  <div class="compare" id="compare" hidden>
+    <span>original</span>
+    <input type="range" id="compareRange" min="0" max="100" value="100" aria-label="Compare the original images with the squished collage">
+    <span>squished</span>
+  </div>
+</div>
+
+<section class="reward" id="reward" hidden>
+  <div class="stick"><b id="pct">0</b><i>%</i><small>smaller</small></div>
+  <div class="rt">
+    <div class="line"><b id="saved">0</b> tokens saved</div>
+    <div class="from"><span id="from">0</span> → <span id="to">0</span></div>
+    <div class="meter"><div class="fill" id="fill"></div></div>
+  </div>
+</section>
+<p class="autonote" id="autonote" hidden></p>
+<ul class="breakdown" id="breakdown"></ul>
+
+<div class="actions">
+  <button class="btn pink" id="copy" disabled>Copy collage</button>
+  <button class="btn butter" id="save" disabled>Save</button>
+</div>
+
+<button class="link comparebtn" id="compareBtn" hidden>before / after</button>
+
+<details class="panel" id="optPanel" open>
+  <summary>save tokens</summary>
+  <div class="panelbody">
+    <div class="grp"><span>Model</span><div class="chips" id="models">
+      <button data-v="claude">Claude</button><button data-v="gpt">GPT-4o</button><button data-v="gemini">Gemini</button>
+    </div></div>
+    <div class="grp"><span>Token budget</span><div class="chips" id="budget">
+      <button data-v="0">Off</button><button data-v="500">500</button><button data-v="1000">1k</button><button data-v="2000">2k</button><button data-v="3500">3.5k</button>
+    </div></div>
+    <div class="grp"><span>Size</span><div class="chips" id="size">
+      <button data-v="512">Small</button><button data-v="1024">Medium</button><button data-v="1568">Big</button><button data-v="2048">Max</button>
+    </div></div>
+    <div class="grp"><span>Columns</span><div class="chips" id="cols">
+      <button data-v="0">Auto</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button>
+    </div></div>
+    <label class="tg"><input type="checkbox" id="trim" checked><span>Trim empty edges</span></label>
+    <label class="tg"><input type="checkbox" id="num" checked><span>Number the pics</span></label>
+    <label class="tg"><input type="checkbox" id="crop"><span>Crop to fill</span></label>
+    <label class="tg"><input type="checkbox" id="downscale" checked><span>Downscale huge pics</span></label>
+    <p class="hint">Token cost follows pixel size, not file size. A budget picks the sharpest layout that fits.</p>
+  </div>
+</details>
+
+<details class="panel">
+  <summary>layout templates</summary>
+  <div class="panelbody">
+    <div class="chips" id="templates">
+      <button data-v="auto">Auto</button><button data-v="grid2">2×2</button><button data-v="row3">3 across</button><button data-v="grid9">9 grid</button><button data-v="contact">Contact sheet</button><button data-v="story">Story</button>
+    </div>
+  </div>
+</details>
+
+<details class="panel">
+  <summary>file size</summary>
+  <div class="panelbody">
+    <div class="grp"><span>Format</span><div class="chips" id="formats">
+      <button data-v="image/jpeg">JPEG</button><button data-v="image/webp">WebP</button><button data-v="image/png">PNG</button>
+    </div></div>
+    <label class="grp rangelabel"><span>Quality <b id="qval">85%</b></span><input type="range" id="quality" min="40" max="100" step="5" value="85"></label>
+    <p class="hint">Smaller files upload faster and fit site limits. WebP is usually smallest; PNG is best for flat graphics.</p>
+  </div>
+</details>
+
+<details class="panel">
+  <summary>tools</summary>
+  <div class="panelbody">
+    <div class="toolsrow">
+      <button class="btn mini lav" id="grab">Grab tab</button>
+      <button class="btn mini mint" id="annotate">Annotate</button>
+      <button class="btn mini butter" id="textmode">Text mode</button>
+    </div>
+    <label class="tg"><input type="checkbox" id="autoSquish"><span>Auto-squish on paste</span></label>
+    <p class="hint">Grab tab captures what’s visible. Auto-squish skips the prompt on Claude, ChatGPT and Gemini.</p>
+  </div>
+</details>
+
+<div class="modal" id="annotator" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><b>Annotate</b><button class="link" id="annClose">close</button></div>
+    <canvas id="annCanvas"></canvas>
+    <div class="ann-tools">
+      <button data-tool="arrow" class="on">Arrow</button>
+      <button data-tool="circle">Circle</button>
+      <button data-tool="text">Text</button>
+      <input type="color" id="annColor" value="#ff3b6b" aria-label="Annotation colour">
+      <button id="annUndo">Undo</button>
+      <button id="annDone" class="btn pink mini">Done</button>
+    </div>
+    <div class="textrow" id="textRow" hidden><input id="annText" maxlength="80" placeholder="Type a label…"><button id="annAddText">Add</button></div>
+  </div>
+</div>
+
+<div class="modal" id="textModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><b>Text mode</b><button class="link" id="textClose">close</button></div>
+    <p class="hint" id="textHint">Reading the text in your pics…</p>
+    <textarea id="textOut" rows="10" spellcheck="false" placeholder="Extracted text appears here…"></textarea>
+    <div class="toolsrow">
+      <button class="btn mini pink" id="textCopy">Copy text</button>
+      <button class="btn mini" id="textSave">Save .txt</button>
+    </div>
+  </div>
+</div>
+
+<script src="collage.js"></script>
+<script src="db.js"></script>
+<script src="vendor/tesseract.min.js"></script>
+<script src="ocr.js"></script>
+<script src="popup.js"></script>
+</body></html>

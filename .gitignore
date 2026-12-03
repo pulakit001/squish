@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# editors
+.vscode/
+.idea/
+
+# local tooling
+.freebuff/
+
+# logs and local junk
+*.log
+*.crx
+*.pem
+
+# packaged release zip
+dist/
+
+# keep the large bundled OCR/HEIC libs out of diffs but in the repo
+# (they are committed on purpose so the extension works offline)

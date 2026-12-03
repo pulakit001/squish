@@ -1,0 +1,19 @@
+Third-party components in this folder
+=====================================
+
+Tesseract.js (v5.1.1)
+  Copyright (c) 2015 Jerome Wu and contributors
+  License: Apache-2.0
+  https://github.com/naptha/tesseract.js
+  See LICENSE-tesseract-js.md and LICENSE-tesseract-js.txt.
+
+Tesseract.js core (v5.1.1, LSTM builds)
+  License: Apache-2.0
+  https://github.com/naptha/tesseract.js-core
+
+Tesseract English traineddata (tessdata_fast 4.0.0)
+  License: Apache-2.0
+  https://github.com/tesseract-ocr/tessdata_fast
+
+These files are bundled locally so Text mode works offline and doesn't send
+your screenshots to a third-party OCR service.
