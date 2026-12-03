@@ -8,7 +8,7 @@
 <p align="center">
   <b>Uploaded images eat your Claude and ChatGPT limits. Drop some pics in and I'll squish them into one.</b>
   <br>
-  Upload freely. Save up to <b>80% of your image tokens</b> — often more.
+  Upload freely. Save up to <b>80% of your image tokens</b> — and get around per-chat image limits.
 </p>
 
 <p align="center">
@@ -32,9 +32,13 @@
 > squish stitches them into one collage first. One image instead of five. The AI still sees everything. You keep your credits.
 
 <p align="center">
-  <b>Upload your images freely. Pay for one image instead of many. Save up to 80% of your image tokens — often more.</b>
+  <b>Two problems, one collage.</b>
   <br>
-  <sub>Up to 80% fewer image tokens in our tests, and some runs do better. Actual savings depend on the images and layout — token counts are estimates. <a href="#the-honest-part">Read the honest part</a>.</sub>
+  <b>Save up to 80% of your image tokens — often more.</b>
+  <br>
+  <b>Many chats cap how many images you can attach. Squish packs up to 12 into one.</b>
+  <br>
+  <sub>Token counts are estimates; actual savings depend on the images and layout. <a href="#the-honest-part">Read the honest part</a>.</sub>
 </p>
 
 <p align="center">
@@ -49,6 +53,7 @@
 
 - Drop in up to **12 images** — upload freely, then send one collage instead of a pile of uploads.
 - squish packs them into one tidy, numbered collage, saving up to **80% of your image tokens** (often more).
+- It also gets around the per-chat image cap: one collage can carry up to 12 screenshots into a single upload.
 - Copy or download **one** image instead of a pile of them.
 - Paste that one image into Claude, ChatGPT or Gemini.
 - The AI still sees the same content. You just stop paying for a separate image upload for every screenshot.
@@ -72,6 +77,8 @@ So squish does the thing that actually matters:
 
 One image instead of five. Same pictures. Up to 80% fewer image tokens — often more.
 
+There's a second, less obvious win. Most AI chats only let you attach a handful of images at once. Squish turns up to 12 into one image, so you can get more screenshots into a single message without fighting the upload picker.
+
 ## install
 
 Squish is not on the Chrome Web Store yet. The release zip is the same extension, loaded manually. It takes about 30 seconds.
@@ -86,6 +93,7 @@ Works in Chrome, Edge and Brave. Safari is untested — the manifest is MV3 and 
 
 ## stuff it can do
 
+- **Beat the image cap** — many chats only accept a few images at once. Squish packs up to 12 into one collage.
 - **Token budget** — pick 500, 1k, 2k or 3.5k and squish finds the sharpest layout that fits.
 - **Model presets** — Claude, GPT-4o and Gemini each read pixels a little differently, so squish tunes the size and columns to match.
 - **Auto layout** — it picks columns and canvas shape for you, so you don't get a weird wide strip.
@@ -117,6 +125,8 @@ They're close enough to make good decisions with. They are not a bill. If you ne
 
 Also: squish is **not** trying to hide information from the model. If your screenshots are tiny text at 5px, squishing them harder will make them unreadable and the AI will miss stuff. That's why there's a before/after slider and a budget control. Use them.
 
+Packing images into one collage gets around the **count** limit, not the model's total token budget. You still need to keep the collage readable. That's what the budget control and before/after slider are for.
+
 And no — Squish doesn't upload your pictures anywhere. There's no Squish server. Everything happens in your browser. Images are kept in IndexedDB on your device so the workspace survives a popup close. OCR runs locally too. The only upload is the finished collage you choose to paste into Claude, ChatGPT or Gemini — that part is between you and the provider.
 
 ### not here yet
@@ -133,6 +143,7 @@ I'd rather list these than pretend they exist.
 - **Free.** No account, no upsell, no "pro" tier hiding the good buttons.
 - **Open source.** MIT — see [LICENSE](LICENSE). Read every line, fork it, break it, fix it.
 - **Your pics stay on your device.** Squish has no server. The collage only goes somewhere when you paste it into a chat.
+- **Fewer uploads, fewer limits.** One collage can carry up to 12 screenshots into a chat that only accepts a few images at once.
 - **Made by one person** at [Snippetz Labs](https://www.snippetz-labs.com). Not a startup. Not a growth team. Just a tool I wanted and couldn't find.
 
 If it saves you a few dollars of credits, that's the whole point. If it's broken, [open an issue](https://github.com/pulakit001/squish/issues) and I'll actually read it.
