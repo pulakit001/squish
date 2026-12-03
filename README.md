@@ -125,7 +125,7 @@ I'd rather list these than pretend they exist.
 ## free, open source, one person
 
 - **Free.** No account, no upsell, no "pro" tier hiding the good buttons.
-- **Open source.** MIT. Read every line, fork it, break it, fix it.
+- **Open source.** MIT — see [LICENSE](LICENSE). Read every line, fork it, break it, fix it.
 - **Your pics stay on your device.** Squish has no server. The collage only goes somewhere when you paste it into a chat.
 - **Made by one person** at [Snippetz Labs](https://www.snippetz-labs.com). Not a startup. Not a growth team. Just a tool I wanted and couldn't find.
 
