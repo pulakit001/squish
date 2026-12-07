@@ -488,6 +488,10 @@
     th, td { padding: 8px 9px; font-size: 13px; }
     details { padding: 11px 13px; }
   }
+  @media (max-width: 520px) {
+    .menu-btn { padding: 11px; gap: 0; }
+    .menu-btn .menu-label { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -498,8 +502,8 @@
 
 <header class="top">
   <a class="brand" href="index.html">squish</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
-    <span class="bars" aria-hidden="true"></span>Menu
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span>
   </button>
   <nav class="top-nav" id="site-menu" aria-label="Site">
     <a class="is-current" href="docs.html" aria-current="page">Docs</a>

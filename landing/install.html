@@ -626,6 +626,10 @@
   @media (prefers-reduced-motion: reduce) {
     .banner::before { transition: none; }
   }
+  @media (max-width: 520px) {
+    .menu-btn { padding: 11px; gap: 0; }
+    .menu-btn .menu-label { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -640,8 +644,8 @@
   <a class="brand" href="index.html" aria-label="Squish home">
     <img src="assets/squish-wordmark.svg" alt="squish">
   </a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
-    <span class="bars" aria-hidden="true"></span>Menu
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span>
   </button>
   <nav class="top-nav" id="site-menu" aria-label="Site">
     <a href="docs.html">Docs</a>
