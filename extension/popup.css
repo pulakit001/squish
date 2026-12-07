@@ -39,7 +39,7 @@ h1::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%
 .drop{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border:2.5px dashed var(--ink);border-radius:18px;background:var(--lav);cursor:pointer;transition:transform .15s,background .15s}
 .drop:hover,.over .drop{transform:rotate(-1deg) scale(1.02);background:#c9b8ff}
 .drop:focus-within,.btn:focus-visible,.chips button:focus-visible,summary:focus-visible,.link:focus-visible,.ann-tools button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.plus{flex:none;width:38px;height:38px;border-radius:50%;background:var(--butter);border:2px solid var(--ink);display:grid;place-items:center;font-size:24px;font-weight:800;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.plus{flex:none;width:38px;height:38px;border-radius:50%;background:var(--butter);border:2px solid #2d2438;color:#2d2438;display:grid;place-items:center;font-size:24px;font-weight:800;line-height:1;box-shadow:2px 2px 0 var(--ink)}
 .t-big{font-size:13px;font-weight:600}.t-big b{font-size:16px;font-weight:800}
 .t-small{display:none}
 .limit{position:absolute;right:10px;top:8px;font-size:10px;font-weight:800;line-height:1;padding:3px 7px;border:1.5px solid var(--ink);border-radius:99px;background:var(--paper);opacity:.7}
@@ -54,7 +54,7 @@ h1::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%
 #thumbs li.dragging{opacity:.4;transform:scale(.94)}
 #thumbs li.dragover{outline:3px solid var(--pink);outline-offset:2px}
 #thumbs img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.n{position:absolute;left:3px;top:3px;min-width:18px;height:18px;border-radius:99px;background:var(--butter);border:1.5px solid var(--ink);font-size:10px;font-weight:800;display:grid;place-items:center;pointer-events:none}
+.n{position:absolute;left:3px;top:3px;min-width:18px;height:18px;border-radius:99px;background:var(--butter);border:1.5px solid #2d2438;color:#2d2438;font-size:10px;font-weight:800;display:grid;place-items:center;pointer-events:none}
 .tb{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;background:rgba(45,36,56,.78);opacity:0;transition:opacity .15s}
 #thumbs li:hover .tb,#thumbs li:focus-within .tb{opacity:1}
 .tb button{background:none;border:0;color:#fff;font:800 14px/1 inherit;padding:3px 5px;cursor:pointer}
@@ -81,7 +81,7 @@ h1::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%
 .breakdown i{font-style:normal;font-size:9px;opacity:.6}
 
 .reward{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);animation:in .45s cubic-bezier(.2,1.4,.4,1)}
-.stick{flex:none;display:flex;flex-direction:column;align-items:center;background:var(--butter);border:2px solid var(--ink);border-radius:16px;padding:4px 12px 6px;transform:rotate(-4deg);line-height:1}
+.stick{flex:none;display:flex;flex-direction:column;align-items:center;background:var(--butter);border:2px solid #2d2438;border-radius:16px;padding:4px 12px 6px;transform:rotate(-4deg);line-height:1;color:#2d2438}
 .stick b{font-size:34px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .stick i{font-style:normal;font-size:16px;font-weight:800;position:relative;top:-27px;left:30px;height:0}
 .stick small{font-size:11px;font-weight:700;margin-top:-2px}
@@ -162,4 +162,5 @@ input[type=checkbox]:checked::after{transform:translateX(16px)}
   .btn.mint{color:#2d2438}
   .limit{background:#221d2b}
   .modal{background:rgba(10,8,14,.65)}
+  .meter{background:#221d2b}
 }

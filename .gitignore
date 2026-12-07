@@ -18,3 +18,9 @@ dist/
 
 # keep the large bundled OCR/HEIC libs out of diffs but in the repo
 # (they are committed on purpose so the extension works offline)
+
+# stats portal reset token
+stats-worker/.purge-token
+
+# chat attachments
+.cloud-attachments/

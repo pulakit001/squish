@@ -60,6 +60,11 @@
     var ev = type === "paste"
       ? new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true })
       : new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true });
+    // Firefox ignores clipboardData in the ClipboardEvent constructor, so the
+    // replayed paste would arrive empty. Define it on the event itself.
+    if (type === "paste" && !ev.clipboardData) {
+      try { Object.defineProperty(ev, "clipboardData", { get: function () { return dt; } }); } catch (e) {}
+    }
     passing = true;
     try {
       (target && target.isConnected ? target : document.activeElement || document.body).dispatchEvent(ev);

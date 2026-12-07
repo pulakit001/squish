@@ -121,7 +121,8 @@
       <button class="btn mini butter" id="textmode">Text mode</button>
     </div>
     <label class="tg"><input type="checkbox" id="autoSquish"><span>Auto-squish on paste</span></label>
-    <p class="hint">Grab tab captures what’s visible. Auto-squish skips the prompt on Claude, ChatGPT and Gemini.</p>
+    <label class="tg"><input type="checkbox" id="shareStats" checked><span>Send anonymous usage counts</span></label>
+    <p class="hint">Grab tab captures what’s visible. Auto-squish skips the prompt on Claude, ChatGPT and Gemini. Usage counts are a random id and a date — never your images, pages or text.</p>
   </div>
 </details>
 
@@ -155,6 +156,7 @@
 
 <script src="collage.js"></script>
 <script src="db.js"></script>
+<script src="stats.js"></script>
 <script src="vendor/tesseract.min.js"></script>
 <script src="ocr.js"></script>
 <script src="popup.js"></script>

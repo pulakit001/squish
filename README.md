@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pulakit001/squish/releases/download/v1.1.2/squish-extension.zip"><b>Download Squish</b></a>
+  <a href="https://github.com/pulakit001/squish/releases/download/v1.1.2/squish-extension.zip"><b>Download Squish extension</b></a>
   &nbsp;·&nbsp;
   <a href="#install">Install</a>
   &nbsp;·&nbsp;
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <sub>Free · open source · no account · no Squish server</sub>
+  <sub>Free · open source · no account · no image uploads</sub>
 </p>
 
 ---
@@ -81,15 +81,24 @@ There's a second, less obvious win. Most AI chats only let you attach a handful 
 
 ## install
 
-Squish is not on the Chrome Web Store yet. The release zip is the same extension, loaded manually. It takes about 30 seconds.
+Squish isn't in any store yet. The release zip is the same extension, loaded manually. It takes about 30 seconds.
 
 1. [Download `squish-extension.zip`](https://github.com/pulakit001/squish/releases/download/v1.1.2/squish-extension.zip).
 2. Unzip it.
-3. Open `chrome://extensions` and turn on **Developer mode**.
-4. Click **Load unpacked** and choose the unzipped `extension` folder (the one with `manifest.json` inside).
-5. Pin Squish to your toolbar. Click the icon, or press **Ctrl+Shift+S** / **Cmd+Shift+S**.
+3. Load the unzipped `extension` folder (the one with `manifest.json` inside) using the browser note below.
+4. Pin Squish to your toolbar. Click the icon, or press **Ctrl+Shift+S** / **Cmd+Shift+S**.
 
-Works in Chrome, Edge and Brave. Safari is untested — the manifest is MV3 and can be converted with Xcode, but I haven't verified it.
+**Chrome, Edge, Brave, Opera** — open `chrome://extensions` (or `edge://extensions`, `brave://extensions`, `opera://extensions`), turn on **Developer mode**, click **Load unpacked**, pick the `extension` folder.
+
+**Firefox (128+)** — open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, pick `manifest.json` inside the `extension` folder. Firefox asks you to allow site access; say yes, or grabbing images from a page won't work. A temporary add-on disappears when Firefox restarts — zip the *contents* of `extension/` (manifest at the top level) and submit that zip to addons.mozilla.org for a permanent install.
+
+**Safari (macOS)** — Safari can't load a folder, so it goes through Xcode once:
+
+```bash
+xcrun safari-web-extension-converter extension --app-name Squish --bundle-identifier com.snippetzlabs.squish
+```
+
+Open the generated project, press **Run**, then enable Squish in **Safari → Settings → Extensions**. `scripts/build-safari.sh` runs the same conversion into `dist/safari` for you.
 
 ## stuff it can do
 
@@ -127,14 +136,16 @@ Also: squish is **not** trying to hide information from the model. If your scree
 
 Packing images into one collage gets around the **count** limit, not the model's total token budget. You still need to keep the collage readable. That's what the budget control and before/after slider are for.
 
-And no — Squish doesn't upload your pictures anywhere. There's no Squish server. Everything happens in your browser. Images are kept in IndexedDB on your device so the workspace survives a popup close. OCR runs locally too. The only upload is the finished collage you choose to paste into Claude, ChatGPT or Gemini — that part is between you and the provider.
+And no — Squish doesn't upload your pictures anywhere. There's no Squish server that ever sees them. Everything happens in your browser. Images are kept in IndexedDB on your device so the workspace survives a popup close. OCR runs locally too. The only upload is the finished collage you choose to paste into Claude, ChatGPT or Gemini — that part is between you and the provider.
+
+The one thing that does leave your device is a tiny anonymous count, so I can tell how many people actually use this thing: a random id, the event (installed / opened / collage made), the day, the version and the browser. No images, no file names, no page URLs, no text, no account. Turn it off in the popup under **Tools → Send anonymous usage counts**.
 
 ### not here yet
 
-- Chrome Web Store listing. For now, the release zip is the install path.
+- Store listings. For now, the release zip is the install path.
 - Full-page screenshots. **Grab tab** captures the visible tab only.
 - Batch export.
-- Safari is untested.
+- A one-click Firefox build and a notarized Safari app — both need the browser's own signing steps.
 
 I'd rather list these than pretend they exist.
 
@@ -142,7 +153,7 @@ I'd rather list these than pretend they exist.
 
 - **Free.** No account, no upsell, no "pro" tier hiding the good buttons.
 - **Open source.** MIT — see [LICENSE](LICENSE). Read every line, fork it, break it, fix it.
-- **Your pics stay on your device.** Squish has no server. The collage only goes somewhere when you paste it into a chat.
+- **Your pics stay on your device.** There's nothing to sign into, no upload queue, no account. The collage only goes somewhere when you paste it into a chat.
 - **Fewer uploads, fewer limits.** One collage can carry up to 12 screenshots into a chat that only accepts a few images at once.
 - **Made by one person** at [Snippetz Labs](https://www.snippetz-labs.com). Not a startup. Not a growth team. Just a tool I wanted and couldn't find.
 
@@ -150,7 +161,7 @@ If it saves you a few dollars of credits, that's the whole point. If it's broken
 
 ## under the hood
 
-Plain JavaScript, no build step, no framework, no tracking.
+Plain JavaScript, no build step, no framework, no third-party scripts.
 
 ```text
 extension/

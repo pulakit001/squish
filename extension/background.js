@@ -1,10 +1,14 @@
 // Context-menu helpers. The popup itself does the squishing; this just grabs
 // images the user points at and queues them for the next popup open.
-importScripts("db.js");
+// Firefox and Safari load db.js from the manifest's background.scripts list;
+// Chrome's service worker has no script list, so pull it in here.
+if (typeof importScripts === "function") { importScripts("db.js"); importScripts("stats.js"); }
 
 chrome.runtime.onInstalled.addListener(function () {
   chrome.contextMenus.create({ id: "squish-image", title: "Add image to Squish", contexts: ["image"] });
   chrome.contextMenus.create({ id: "squish-page", title: "Squish images on this page", contexts: ["page"] });
+  // One anonymous "installed" ping, so the stats page knows how many installs exist.
+  if (typeof SquishStats !== "undefined") SquishStats.track("install");
 });
 
 async function fetchImages(urls) {
@@ -47,5 +51,7 @@ chrome.contextMenus.onClicked.addListener(async function (info, tab) {
   if (!files.length) return;
 
   await SquishDB.addPending(files);
-  try { await chrome.action.openPopup(); } catch (e) {}
+  // Firefox and Safari don't implement action.openPopup; the queued images are
+  // picked up the next time the popup opens.
+  try { if (chrome.action && chrome.action.openPopup) await chrome.action.openPopup(); } catch (e) {}
 });

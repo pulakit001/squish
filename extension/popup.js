@@ -143,7 +143,7 @@
       var timer = setTimeout(function () {
         window.removeEventListener("message", onMsg);
         reject(new Error("HEIC converter did not start."));
-      }, 15000);
+      }, 6000);
       function onMsg(e) {
         if (e.source !== f.contentWindow) return;
         if (!e.data || e.data.type !== "squish-heic-ready") return;
@@ -184,8 +184,28 @@
     });
   }
 
+  // Safari (and newer Chrome) can decode HEIC/HEIF directly. Try that before
+  // the sandboxed converter, which Firefox and Safari don't always run.
+  async function nativeDecode(file) {
+    if (typeof createImageBitmap !== "function") return null;
+    try {
+      var bmp = await createImageBitmap(file);
+      var c = document.createElement("canvas");
+      c.width = bmp.width;
+      c.height = bmp.height;
+      c.getContext("2d").drawImage(bmp, 0, 0);
+      if (bmp.close) bmp.close();
+      var out = await new Promise(function (r) { c.toBlob(r, "image/jpeg", 0.92); });
+      if (!out) return null;
+      var name = (file.name || "image").replace(/\.(heic|heif)$/i, ".jpg");
+      return new File([out], name, { type: "image/jpeg" });
+    } catch (e) { return null; }
+  }
+
   async function normalizeFile(file) {
     if (!isHeic(file)) return file;
+    var native = await nativeDecode(file);
+    if (native) return native;
     try { return await convertHeic(file); }
     catch (e) { return file; }
   }
@@ -367,6 +387,7 @@
     hideLoading();
     drawStage(r);
     updateReward(r);
+    if (typeof SquishStats !== "undefined") SquishStats.track("squish");
   }
 
   function coverCanvas(src, W, H) {
@@ -666,6 +687,11 @@
     say(this.checked ? "I’ll squish automatically on Claude, ChatGPT and Gemini." : "I’ll ask before squishing.");
   });
 
+  $("shareStats").addEventListener("change", function () {
+    setSetting("shareStats", this.checked);
+    say(this.checked ? "Thanks — a random id and a date, nothing else." : "Off. Squish won’t send anything.");
+  });
+
   /* ------------------------- annotate ------------------------- */
 
   function setTool(t) {
@@ -840,6 +866,10 @@
     syncUI();
 
     getSetting("autoSquish", false, function (v) { $("autoSquish").checked = !!v; });
+    getSetting("shareStats", true, function (v) { $("shareStats").checked = v !== false; });
+
+    // Opening the popup is what "using it" means, so that's the daily active ping.
+    if (typeof SquishStats !== "undefined") SquishStats.track("active");
 
     var pending = await DB.takePending();
     var saved = await DB.load();
