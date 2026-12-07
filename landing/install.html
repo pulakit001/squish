@@ -119,12 +119,12 @@
     margin: 0 auto;
     padding: 20px 0 0;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 1fr;
     align-items: center;
     gap: 14px;
   }
 
-  .brand { grid-column: 2; justify-self: center; display: inline-flex; align-items: center; }
+  .brand { grid-column: 1; grid-row: 1; justify-self: center; display: inline-flex; align-items: center; }
   .brand img { display: block; width: 140px; height: auto; }
 
   .back {
@@ -145,7 +145,7 @@
   .back:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
   .back:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
-  .top-nav { grid-column: 3; justify-self: end; display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .top-nav { grid-column: 1; grid-row: 1; justify-self: end; display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
   .top-nav a:not(.back) {
     display: inline-flex;
     align-items: center;
@@ -164,10 +164,80 @@
   .top-nav a:not(.back):hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
   .top-nav a:not(.back):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
+  .menu-btn, .menu-scrim { display: none; }
+
   @media (max-width: 700px) {
-    .top { grid-template-columns: 1fr; justify-items: center; gap: 10px; }
-    .brand { grid-column: 1; }
-    .top-nav { grid-column: 1; justify-self: center; }
+    .top { grid-template-columns: 1fr; align-items: center; gap: 12px; }
+    .brand { grid-column: 1; grid-row: 1; justify-self: center; }
+
+    .menu-btn {
+      display: inline-flex;
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: end;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      position: relative;
+      z-index: 70;
+    }
+    .menu-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    .menu-btn .bars { position: relative; width: 15px; height: 11px; display: block; }
+    .menu-btn .bars::before,
+    .menu-btn .bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--ink);
+    }
+    .menu-btn .bars::before { top: 0; }
+    .menu-btn .bars::after { bottom: 0; }
+
+    .top-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      width: min(80vw, 280px);
+      padding: 84px 18px 24px;
+      background: var(--paper);
+      border-left: 2px solid var(--ink);
+      box-shadow: -8px 0 24px rgba(45, 36, 56, .22);
+      transform: translateX(103%);
+      transition: transform .22s ease;
+      z-index: 68;
+      overflow-y: auto;
+    }
+    .top-nav a, .top-nav a:not(.back) { justify-content: center; padding: 13px 14px; font-size: 14px; }
+    body.menu-open .top-nav { transform: none; }
+
+    .menu-scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 36, 56, .45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 65;
+    }
+    body.menu-open .menu-scrim { opacity: 1; pointer-events: auto; }
   }
 
   main {
@@ -570,11 +640,15 @@
   <a class="brand" href="index.html" aria-label="Squish home">
     <img src="assets/squish-wordmark.svg" alt="squish">
   </a>
-  <nav class="top-nav" aria-label="Site">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">
+    <span class="bars" aria-hidden="true"></span>Menu
+  </button>
+  <nav class="top-nav" id="site-menu" aria-label="Site">
     <a href="docs.html">Docs</a>
     <a href="https://github.com/pulakit001/squish" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a class="back" href="index.html">← Back to squish</a>
   </nav>
+  <div class="menu-scrim" hidden></div>
 </header>
 
 <main>
@@ -775,5 +849,34 @@
     });
   });
 </script>
+<script>
+  (function () {
+    var btn = document.querySelector(".menu-btn");
+    var nav = document.querySelector(".top-nav");
+    var scrim = document.querySelector(".menu-scrim");
+    if (!btn || !nav || !scrim) return;
+    scrim.hidden = false;
+
+    function setMenu(open) {
+      document.body.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    btn.addEventListener("click", function () {
+      setMenu(!document.body.classList.contains("menu-open"));
+    });
+    scrim.addEventListener("click", function () { setMenu(false); });
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 700) setMenu(false);
+    });
+  })();
+</script>
+
 </body>
 </html>
