@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Squish collage</title>
+<style>
+  :root { --ink: #2d2438; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1000px; height: 400px; overflow: hidden; background: #fff; }
+  body { font-family: ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif; }
+  .grid {
+    width: 1000px;
+    height: 400px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 12px;
+    background: #fff;
+  }
+  .tile {
+    position: relative;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 2px solid rgba(45, 36, 56, .14);
+    background: linear-gradient(160deg, var(--a), var(--b));
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .num {
+    position: absolute;
+    z-index: 2;
+    top: 7px;
+    left: 7px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: #fbd96b;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .topbar { display: flex; gap: 5px; align-items: center; margin-bottom: 2px; }
+  .topbar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(45, 36, 56, .35); }
+  .topbar .line { flex: 1; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .72); }
+  .block { border-radius: 6px; background: rgba(255, 255, 255, .8); }
+  .block.tall { flex: 1; }
+  .line { height: 6px; border-radius: 99px; background: rgba(45, 36, 56, .22); }
+  .line.short { width: 58%; }
+  .row { display: flex; gap: 6px; align-items: center; }
+  .avatar { width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 255, 255, .88); flex: none; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="tile" style="--a:#ffe0e9;--b:#ffb6ca"><div class="num">1</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="block tall"></div><div class="line"></div><div class="line short"></div></div>
+  <div class="tile" style="--a:#d9f3e7;--b:#a8e0c5"><div class="num">2</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="row"><div class="avatar"></div><div class="line" style="flex:1"></div></div><div class="block tall"></div><div class="line short"></div></div>
+  <div class="tile" style="--a:#fff2c8;--b:#fbd96b"><div class="num">3</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="line"></div><div class="block tall"></div><div class="line short"></div></div>
+  <div class="tile" style="--a:#e9e0ff;--b:#d8c8ff"><div class="num">4</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="block tall"></div><div class="line"></div><div class="line short"></div></div>
+  <div class="tile" style="--a:#d8ecff;--b:#a9d4ff"><div class="num">5</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="row"><div class="avatar"></div><div class="line" style="flex:1"></div></div><div class="block tall"></div></div>
+  <div class="tile" style="--a:#ffe7d6;--b:#ffc39b"><div class="num">6</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="block tall"></div><div class="line short"></div></div>
+  <div class="tile" style="--a:#ffe0e9;--b:#ffb6ca"><div class="num">7</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="line"></div><div class="block tall"></div><div class="line short"></div></div>
+  <div class="tile" style="--a:#d9f3e7;--b:#a8e0c5"><div class="num">8</div><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="row"><div class="avatar"></div><div class="line" style="flex:1"></div></div><div class="block tall"></div></div>
+</div>
+</body>
+</html>

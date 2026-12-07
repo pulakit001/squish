@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squish — demo</title>
+<style>
+  @font-face { font-family: "Nunito"; font-style: normal; font-weight: 400 900; font-display: swap; src: local("Nunito"); }
+
+  :root {
+    --ink: #2d2438;
+    --ink-soft: #6a5e79;
+    --cream: #fff8ec;
+    --paper: #fffdf8;
+    --pink: #ff9ebb;
+    --pink-soft: #ffd6e2;
+    --mint: #a8e0c5;
+    --mint-deep: #2f9d71;
+    --butter: #fbd96b;
+    --lav: #d8c8ff;
+    --red: #e0506f;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: "Nunito", ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 14% 12%, rgba(216, 200, 255, .6), transparent 26rem),
+      radial-gradient(circle at 88% 88%, rgba(168, 224, 197, .55), transparent 28rem),
+      var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .38;
+    background-image: radial-gradient(rgba(45, 36, 56, .16) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, #000, transparent 82%);
+  }
+
+  .float {
+    position: fixed;
+    border-radius: 999px;
+    filter: blur(1px);
+    opacity: .55;
+    animation: drift 9s ease-in-out infinite;
+  }
+  .float.a { width: 150px; height: 150px; left: -40px; top: 120px; background: var(--butter); }
+  .float.b { width: 190px; height: 190px; right: -60px; bottom: 60px; background: var(--mint); animation-delay: -3s; }
+  .float.c { width: 90px; height: 90px; right: 130px; top: 60px; background: var(--pink-soft); animation-delay: -6s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(14px, -18px) scale(1.06); }
+  }
+
+  .frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 44px 58px 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brandbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+    min-height: 34px;
+  }
+
+  .brandbar img { display: block; width: 132px; height: auto; }
+
+  .brandbar .note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, .75);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .stage { position: relative; flex: 1; margin-top: 14px; }
+
+  .step {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(16px) scale(.985);
+    transition: opacity .5s ease, transform .55s cubic-bezier(.2, .9, .3, 1);
+    pointer-events: none;
+  }
+  .step.on { opacity: 1; transform: none; }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 7px 14px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--mint);
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .kicker.pink { background: var(--pink); }
+  .kicker.lav { background: var(--lav); }
+
+  h2 {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  h2 em { font-style: normal; position: relative; white-space: nowrap; }
+  h2 em::after {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: -.1em;
+    height: .16em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M2 11c36-8 60 6 96-1s60 7 96-1 60 6 104-2' fill='none' stroke='%23ff9ebb' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  .sub {
+    max-width: 620px;
+    margin: 12px auto 0;
+    color: var(--ink-soft);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .sub b { color: var(--ink); font-weight: 900; }
+
+  /* ---------- step 1 ---------- */
+
+  .refs-wrap { position: relative; margin-top: 26px; }
+
+  .count-chip {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    background: var(--butter);
+    font-size: 14px;
+    font-weight: 900;
+    box-shadow: 0 4px 0 var(--ink);
+    white-space: nowrap;
+  }
+  .count-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(224, 80, 111, .18); }
+
+  .refs {
+    display: grid;
+    grid-template-columns: repeat(4, 150px);
+    gap: 14px;
+    padding: 26px 26px 22px;
+    border: 2.5px solid var(--ink);
+    border-radius: 24px;
+    background: rgba(255, 253, 248, .86);
+    box-shadow: 0 8px 0 var(--ink);
+  }
+
+  .ref {
+    position: relative;
+    height: 106px;
+    border: 2.5px solid var(--ink);
+    border-radius: 13px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 3px 0 var(--ink);
+    opacity: 0;
+    transform: translateY(14px) scale(.9);
+    transition: opacity .32s ease, transform .46s cubic-bezier(.2, .9, .3, 1.45);
+  }
+  .ref.in { opacity: 1; transform: none; }
+
+  .ref .num {
+    position: absolute;
+    z-index: 2;
+    top: 5px;
+    left: 5px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--butter);
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+
+  .ref .shot {
+    position: absolute;
+    inset: 0;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: linear-gradient(160deg, var(--a), var(--b));
+  }
+
+  .ref .topbar { display: flex; gap: 4px; align-items: center; margin-bottom: 1px; }
+  .ref .topbar i { width: 6px; height: 6px; border-radius: 50%; background: rgba(45, 36, 56, .35); }
+  .ref .topbar .line { flex: 1; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .7); }
+
+  .ref .block { border-radius: 5px; background: rgba(255, 255, 255, .78); }
+  .ref .block.tall { flex: 1; }
+  .ref .line { height: 5px; border-radius: 99px; background: rgba(45, 36, 56, .22); }
+  .ref .line.short { width: 58%; }
+  .ref .row { display: flex; gap: 5px; align-items: center; }
+  .ref .avatar { width: 16px; height: 16px; border-radius: 50%; background: rgba(255, 255, 255, .85); flex: none; }
+
+  .tokrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 10px 16px 10px 18px;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    background: rgba(255, 253, 248, .82);
+    box-shadow: 0 3px 0 var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .tokrow .meter { position: relative; width: 220px; height: 12px; border-radius: 99px; background: rgba(45, 36, 56, .12); overflow: hidden; }
+  .tokrow .meter i { position: absolute; inset: 0; border-radius: 99px; background: repeating-linear-gradient(-45deg, var(--red) 0 7px, #ef7d94 7px 14px); transform-origin: left; transition: transform 1.1s cubic-bezier(.4, 0, .2, 1), background .4s; }
+  .tokrow b { font-size: 19px; font-weight: 900; letter-spacing: -.02em; }
+  .tokrow small { color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+
+  /* ---------- step 2 ---------- */
+
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin-top: 24px;
+  }
+
+  .collage-card {
+    position: relative;
+    padding: 12px;
+    border: 2.5px solid var(--ink);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: 0 8px 0 var(--ink);
+    transform: scale(.82) rotate(-1.5deg);
+    opacity: 0;
+    transition: transform .6s cubic-bezier(.2, .9, .3, 1.4), opacity .45s ease;
+  }
+  .collage-card.in { transform: rotate(-1.5deg); opacity: 1; }
+  .collage-card img { display: block; width: 500px; height: auto; border-radius: 10px; }
+  .collage-card .tag {
+    position: absolute;
+    top: -14px;
+    right: -12px;
+    padding: 5px 11px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--mint);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow: 0 3px 0 var(--ink);
+    transform: rotate(3deg);
+  }
+
+  .result-copy { text-align: left; max-width: 360px; }
+
+  .big-save {
+    display: block;
+    font-size: 62px;
+    font-weight: 900;
+    letter-spacing: -.06em;
+    line-height: 1;
+    color: var(--mint-deep);
+  }
+  .save-label {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -.01em;
+  }
+
+  .result-copy p { margin: 10px 0 0; font-size: 16px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+  .result-copy p b { color: var(--ink); font-weight: 900; }
+
+  .swap {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 16px;
+    padding: 8px 13px;
+    border: 2px dashed rgba(45, 36, 56, .5);
+    border-radius: 12px;
+    background: rgba(255, 253, 248, .7);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .swap .pill { padding: 3px 8px; border-radius: 999px; background: var(--pink-soft); font-size: 11px; font-weight: 900; }
+  .swap .new { color: var(--mint-deep); }
+
+  /* ---------- step 3 ---------- */
+
+  .chat {
+    width: 640px;
+    margin-top: 22px;
+    border: 2.5px solid var(--ink);
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: 0 8px 0 var(--ink);
+    overflow: hidden;
+  }
+
+  .chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    border-bottom: 2px solid rgba(45, 36, 56, .14);
+    background: rgba(216, 200, 255, .25);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .chat-head .live { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); font-size: 11.5px; }
+  .chat-head .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint-deep); }
+
+  .chat-body { padding: 16px 16px 14px; text-align: left; }
+
+  .attach {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 7px 11px 7px 7px;
+    border: 2px solid var(--ink);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 2px 0 var(--ink);
+  }
+  .attach img { width: 46px; height: 46px; object-fit: cover; border-radius: 7px; border: 1.5px solid rgba(45, 36, 56, .2); }
+  .attach .meta { display: flex; flex-direction: column; gap: 2px; }
+  .attach .meta b { font-size: 12.5px; font-weight: 900; }
+  .attach .meta span { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+  .attach .x { margin-left: 6px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(45, 36, 56, .08); font-size: 11px; font-weight: 900; color: var(--ink-soft); }
+
+  .prompt-line {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .caret { display: inline-block; width: 2px; height: 17px; background: var(--ink); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .chat-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px 12px 16px;
+    border-top: 2px solid rgba(45, 36, 56, .08);
+  }
+
+  .models { display: flex; gap: 7px; }
+  .model {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border: 2px solid rgba(45, 36, 56, .18);
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    transition: all .25s ease;
+  }
+  .model .ic { font-size: 12px; line-height: 1; }
+  .model.on { border-color: var(--ink); background: var(--butter); color: var(--ink); box-shadow: 0 2px 0 var(--ink); transform: translateY(-1px); }
+
+  .send {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .send svg { width: 17px; height: 17px; }
+  .sending .send { animation: press .5s ease; }
+  @keyframes press {
+    0% { transform: translateY(0); box-shadow: 0 3px 0 var(--ink); }
+    45% { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+    100% { transform: translateY(0); box-shadow: 0 3px 0 var(--ink); }
+  }
+
+  .anywhere {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .anywhere b { color: var(--ink); }
+
+  /* ---------- end ---------- */
+
+  #end { background: transparent; }
+  #end .big-word { width: 320px; height: auto; display: block; margin: 0 auto 18px; }
+  #end .tagline { margin: 0; font-size: 27px; font-weight: 900; letter-spacing: -.03em; }
+  #end .models-line { margin-top: 14px; font-size: 14px; font-weight: 800; letter-spacing: .04em; color: var(--ink-soft); }
+
+  .spark {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .spark.go { animation: pop 1s ease forwards; }
+  @keyframes pop {
+    0% { opacity: 0; transform: translateY(0) scale(.4) rotate(0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-70px) scale(1.2) rotate(24deg); }
+  }
+
+  .footnote {
+    position: absolute;
+    left: 58px;
+    bottom: 16px;
+    z-index: 2;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    opacity: .7;
+  }
+</style>
+</head>
+<body>
+
+<div class="float a"></div>
+<div class="float b"></div>
+<div class="float c"></div>
+
+<div class="frame">
+
+  <div class="brandbar">
+    <img src="../assets/squish-wordmark.svg" alt="squish">
+    <span class="note">Demo</span>
+  </div>
+
+  <div class="stage">
+
+    <section class="step" id="step1" aria-label="Step 1: drop in references">
+      <div class="kicker">Step 1 — collect</div>
+      <h2>Drop in <em>all your references</em></h2>
+      <p class="sub">Screenshots, moodboards, docs. Up to 12 at once.</p>
+
+      <div class="refs-wrap">
+        <div class="count-chip"><span class="dot"></span><span id="refCount">0 images</span></div>
+        <div class="refs" id="refs">
+          <div class="ref" style="--a:#ffe0e9;--b:#ffb6ca"><div class="num">1</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="block tall"></div><div class="line"></div><div class="line short"></div></div></div>
+          <div class="ref" style="--a:#d9f3e7;--b:#a8e0c5"><div class="num">2</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="row"><div class="avatar"></div><div class="line" style="flex:1"></div></div><div class="block tall"></div><div class="line short"></div></div></div>
+          <div class="ref" style="--a:#fff2c8;--b:#fbd96b"><div class="num">3</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="line"></div><div class="block tall"></div><div class="line short"></div></div></div>
+          <div class="ref" style="--a:#e9e0ff;--b:#d8c8ff"><div class="num">4</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="block tall"></div><div class="line"></div><div class="line short"></div></div></div>
+          <div class="ref" style="--a:#d8ecff;--b:#a9d4ff"><div class="num">5</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="row"><div class="avatar"></div><div class="line" style="flex:1"></div></div><div class="block tall"></div></div></div>
+          <div class="ref" style="--a:#ffe7d6;--b:#ffc39b"><div class="num">6</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="block tall"></div><div class="line short"></div></div></div>
+          <div class="ref" style="--a:#ffe0e9;--b:#ffb6ca"><div class="num">7</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="line"></div><div class="block tall"></div><div class="line short"></div></div></div>
+          <div class="ref" style="--a:#d9f3e7;--b:#a8e0c5"><div class="num">8</div><div class="shot"><div class="topbar"><i></i><i></i><span class="line"></span></div><div class="row"><div class="avatar"></div><div class="line" style="flex:1"></div></div><div class="block tall"></div></div></div>
+        </div>
+      </div>
+
+      <div class="tokrow">
+        <span class="meter"><i id="meter1"></i></span>
+        <span><b id="tokens1">0</b> <small>image tokens</small></span>
+      </div>
+    </section>
+
+    <section class="step" id="step2" aria-label="Step 2: squish into one collage">
+      <div class="kicker pink">Step 2 — squish</div>
+      <h2>Combines all of them <em>into one image</em></h2>
+      <p class="sub">Packed into one collage, then compressed. Same pictures, far fewer pixels — that's the token saving.</p>
+
+      <div class="result">
+        <div class="collage-card" id="collageCard">
+          <span class="tag">1 compressed collage</span>
+          <img src="collage.png" alt="Collage of the references">
+        </div>
+        <div class="result-copy">
+          <div class="big-save" id="pct">0%</div>
+          <div class="save-label">fewer image tokens</div>
+          <p><b id="tokens2">41,300 → 8,260</b> image tokens.<br>Eight uploads become one compressed collage.</p>
+          <div class="swap">
+            <span class="pill">8 files</span>
+            <span>→</span>
+            <span class="new">1 compressed file</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="step3" aria-label="Step 3: paste into any AI model">
+      <div class="kicker lav">Step 3 — paste</div>
+      <h2>Drop it into <em>any AI model</em></h2>
+      <p class="sub">The collage is just an image. Paste it anywhere you already work.</p>
+
+      <div class="chat" id="chat">
+        <div class="chat-head">
+          <span>New chat</span>
+          <span class="live"><i></i> ready</span>
+        </div>
+        <div class="chat-body">
+          <div class="attach">
+            <img src="collage.png" alt="">
+            <span class="meta"><b>squish-collage.png</b><span>1 compressed image · ~8.3k tokens</span></span>
+            <span class="x">×</span>
+          </div>
+          <div class="prompt-line">Here are all my references — compare them<span class="caret"></span></div>
+        </div>
+        <div class="chat-foot">
+          <div class="models">
+            <span class="model on" data-i="0"><span class="ic">✳</span> Claude</span>
+            <span class="model" data-i="1"><span class="ic">◎</span> ChatGPT</span>
+            <span class="model" data-i="2"><span class="ic">✦</span> Gemini</span>
+          </div>
+          <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="#2d2438" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
+        </div>
+      </div>
+
+      <p class="anywhere">Works with <b>Claude</b>, <b>ChatGPT</b>, <b>Gemini</b> — and anything that takes an image.</p>
+    </section>
+
+    <section class="step" id="end" aria-label="Squish end card">
+      <img class="big-word" src="../assets/squish-wordmark.svg" alt="squish">
+      <p class="tagline">Fewer tokens. Fewer uploads.</p>
+      <p class="models-line">CLAUDE &nbsp;·&nbsp; CHATGPT &nbsp;·&nbsp; GEMINI</p>
+    </section>
+
+    <span class="spark" id="spark" style="left:50%;top:46%">✦</span>
+  </div>
+</div>
+
+<p class="footnote">Token counts are estimates. Savings depend on the images and layout.</p>
+
+<script>
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  function tween(el, from, to, ms, fmt) {
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / ms);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * eased));
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  async function play() {
+    window.__animStart = performance.now();
+    await document.fonts.ready;
+
+    // ---- step 1
+    $('#step1').classList.add('on');
+    await wait(300);
+
+    const refs = $$('#refs .ref');
+    for (let i = 0; i < refs.length; i++) {
+      await wait(180);
+      refs[i].classList.add('in');
+      $('#refCount').textContent = `${i + 1} image${i === 0 ? '' : 's'}`;
+      $('#tokens1').textContent = (5160 * (i + 1)).toLocaleString();
+      $('#meter1').style.transform = `scaleX(${(i + 1) / 8})`;
+    }
+    await wait(800);
+
+    // ---- step 2
+    $('#step1').classList.remove('on');
+    await wait(260);
+    $('#step2').classList.add('on');
+    await wait(220);
+    $('#collageCard').classList.add('in');
+    $('#spark').classList.add('go');
+    tween($('#pct'), 0, 80, 1100, (n) => n + '%');
+    tween($('#tokens2'), 41300, 8260, 1100, (n) => `41,300 → ${n.toLocaleString()}`);
+    await wait(2300);
+
+    // ---- step 3
+    $('#step2').classList.remove('on');
+    await wait(260);
+    $('#step3').classList.add('on');
+    await wait(700);
+
+    const models = $$('.model');
+    for (let i = 0; i < models.length; i++) {
+      models.forEach((m) => m.classList.remove('on'));
+      models[i].classList.add('on');
+      await wait(700);
+    }
+    models.forEach((m) => m.classList.remove('on'));
+    models[0].classList.add('on');
+    $('#chat').classList.add('sending');
+    await wait(1000);
+
+    // ---- end
+    $('#step3').classList.remove('on');
+    await wait(300);
+    $('#end').classList.add('on');
+    await wait(200);
+    window.__animDone = true;
+  }
+
+  play();
+</script>
+</body>
+</html>
