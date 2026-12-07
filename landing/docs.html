@@ -10,16 +10,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Squish">
 <meta property="og:url" content="https://squish.snippetz-labs.com/docs.html">
-<meta property="og:title" content="Squish documentation — install, layouts, token budgets">
+<meta property="og:title" content="Squish docs: install, layouts, token budgets">
 <meta property="og:description" content="Install Squish, pick layouts and token budgets, read the token math, and see what never leaves your browser.">
 <meta property="og:image" content="https://squish.snippetz-labs.com/squish-thumbnail.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Squish docs — install, layouts, token budgets">
+<meta name="twitter:title" content="Squish docs: install, layouts, token budgets">
 <meta name="twitter:description" content="Install Squish, pick a layout and budget, read the token math, and see what stays on your device.">
 <meta name="twitter:image" content="https://squish.snippetz-labs.com/squish-thumbnail.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='9' fill='%23a8e0c5' stroke='%232d2438' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/squish-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -29,8 +29,8 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Squish documentation",
-      "description": "Install Squish in Chrome, Firefox or Safari, choose layouts and token budgets, understand the token math, and know what stays on your device.",
+      "headline": "Squish docs",
+      "description": "Install Squish in Chrome, Firefox or Safari, choose layouts and token budgets, read the token math, and know what stays on your device.",
       "url": "https://squish.snippetz-labs.com/docs.html",
       "mainEntityOfPage": "https://squish.snippetz-labs.com/docs.html",
       "author": { "@type": "Organization", "name": "Snippetz Labs", "url": "https://www.snippetz-labs.com" },
@@ -41,7 +41,7 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Squish", "item": "https://squish.snippetz-labs.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://squish.snippetz-labs.com/docs.html" }
+        { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://squish.snippetz-labs.com/docs.html" }
       ]
     }
   ]
@@ -55,27 +55,27 @@
     {
       "@type": "Question",
       "name": "Does Squish upload my images anywhere?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Squish has no server that ever sees your images. Every step — merging, trimming, resizing, OCR — runs in your browser. Images live in IndexedDB on your device so the workspace survives closing the popup. The only upload is the finished collage you choose to paste into Claude, ChatGPT or Gemini." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There is no Squish server that sees your pictures. Merging, trimming, resizing and OCR run in your browser, and images sit in IndexedDB on your device so the workspace survives closing the popup." }
     },
     {
       "@type": "Question",
       "name": "How many images can Squish combine?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Up to 12 images into a single collage. That also gets around chat interfaces that only accept a few attachments per message." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Twelve per collage. That also gets around chat interfaces that only accept a few attachments in one message." }
     },
     {
       "@type": "Question",
       "name": "How much of my image tokens does Squish save?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Up to 80% in typical use, and more on runs of large screenshots — the marketing example of 18,378 to 1,533 tokens is a 92% cut. Savings depend on the images and the layout, so treat the in-app estimate as guidance, not a bill." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Up to 80% on ordinary batches, more on runs of large screenshots. A recorded run of twelve images went from 18,378 estimated tokens to 1,533. The in-app number is an estimate, not a bill." }
     },
     {
       "@type": "Question",
       "name": "Which browsers does Squish work in?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Chrome, Edge, Brave and Opera (load unpacked), Firefox 128 and newer (load as a temporary add-on), and Safari on macOS through a generated app wrapper. Squish is not in any extension store yet." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Chrome, Edge, Brave and Opera load it unpacked. Firefox 128 and newer load it as a temporary add-on. Safari on macOS needs the extension wrapped in a host app first. It is not in any store yet." }
     },
     {
       "@type": "Question",
-      "name": "Does squishing make text unreadable to the AI?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It can if you push it too hard. Squish is not hiding content from the model — a very small collage of dense text is hard for the model to read. Use the token budget and the before/after slider to keep the collage legible." }
+      "name": "Does squishing make text unreadable to the model?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It can if you push it too hard. A very small collage of dense text is hard to read. Use the token budget and the before/after slider to keep it legible, or use text mode when the content is words." }
     }
   ]
 }
@@ -134,18 +134,19 @@
     width: min(1080px, calc(100% - 40px));
     margin: 0 auto;
     padding: 20px 0 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    gap: 14px;
   }
 
   .brand {
+    grid-column: 2;
+    justify-self: center;
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 900;
     letter-spacing: -.02em;
     text-decoration: none;
@@ -159,7 +160,7 @@
     background: var(--mint);
   }
 
-  .top-nav { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .top-nav { grid-column: 3; justify-self: end; display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
   .top-nav a {
     display: inline-flex;
     align-items: center;
@@ -216,6 +217,8 @@
   }
   .toc a:hover { text-decoration: underline; }
 
+  .toc-toggle, .toc-scrim { display: none; }
+
   .doc { min-width: 0; }
 
   .eyebrow {
@@ -239,12 +242,7 @@
   .lede { margin: 0 0 8px; font-size: 17.5px; color: var(--ink-soft); max-width: 62ch; }
   .lede b { color: var(--ink); }
 
-  .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 20px 0 8px;
-  }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
   .facts span {
     padding: 5px 11px;
     border: 2px solid var(--ink);
@@ -258,17 +256,8 @@
   .facts span:nth-child(4) { background: var(--pink-soft); }
 
   section { margin: 46px 0 0; }
-  section > h2 {
-    margin: 0 0 6px;
-    font-size: 24px;
-    letter-spacing: -.02em;
-  }
-  section > h2 .num {
-    display: inline-block;
-    min-width: 30px;
-    color: var(--mint-deep);
-    font-variant-numeric: tabular-nums;
-  }
+  section > h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+  section > h2 .num { display: inline-block; min-width: 30px; color: var(--mint-deep); font-variant-numeric: tabular-nums; }
   section > p { margin: 0 0 14px; max-width: 68ch; }
   h3 { margin: 26px 0 6px; font-size: 16.5px; }
   ul, ol { max-width: 68ch; padding-left: 22px; }
@@ -319,12 +308,7 @@
     padding: 12px 16px;
     margin: 0 0 10px;
   }
-  details summary {
-    cursor: pointer;
-    font-weight: 800;
-    font-size: 15px;
-    list-style: none;
-  }
+  details summary { cursor: pointer; font-weight: 800; font-size: 15px; list-style: none; }
   details summary::-webkit-details-marker { display: none; }
   details summary::before { content: "+ "; color: var(--mint-deep); font-weight: 900; }
   details[open] summary::before { content: "– "; }
@@ -364,38 +348,66 @@
   footer a { color: var(--ink); font-weight: 700; }
 
   @media (max-width: 860px) {
-    .shell { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 24px; }
-    .toc {
-      position: static;
-      padding: 11px 12px;
-      border-radius: 16px;
-      box-shadow: 0 3px 0 var(--ink);
-      overflow: hidden;
-    }
-    .toc h2 { display: none; }
-    .toc ol {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 2px 2px 4px;
-      scrollbar-width: thin;
-      -webkit-overflow-scrolling: touch;
-    }
-    .toc li { margin: 0; flex: none; }
-    .toc a {
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 20px; }
+
+    .toc-toggle {
+      display: inline-flex;
       align-items: center;
-      padding: 6px 11px;
+      gap: 8px;
+      justify-self: start;
+      padding: 9px 15px;
       border: 2px solid var(--ink);
       border-radius: 999px;
-      background: #fff;
-      font-size: 12px;
-      white-space: nowrap;
+      background: var(--butter);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
     }
-    .toc a::before { padding-top: 0; font-size: 9.5px; }
+    .toc-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+    .toc {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(78vw, 300px);
+      margin: 0;
+      padding: 20px 18px 28px;
+      border: 2px solid var(--ink);
+      border-left: none;
+      border-radius: 0 18px 18px 0;
+      box-shadow: 8px 0 22px rgba(45, 36, 56, .22);
+      overflow-y: auto;
+      z-index: 60;
+      transform: translateX(-104%);
+      transition: transform .22s ease;
+    }
+    .toc h2 { display: block; margin-bottom: 12px; }
+    body.toc-open .toc { transform: none; }
+
+    .toc-scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 36, 56, .45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 55;
+    }
+    body.toc-open .toc-scrim { opacity: 1; pointer-events: auto; }
+  }
+
+  @media (max-width: 700px) {
+    .top { grid-template-columns: 1fr; justify-items: center; gap: 12px; padding-top: 14px; }
+    .brand { grid-column: 1; }
+    .top-nav { grid-column: 1; justify-self: center; }
   }
 
   @media (max-width: 560px) {
-    .top { gap: 10px; padding-top: 14px; }
     .top-nav { gap: 7px; }
     .top-nav a { padding: 7px 11px; font-size: 11.5px; }
     h1 { font-size: 30px; }
@@ -423,323 +435,402 @@
 </header>
 
 <div class="shell">
-  <nav class="toc" aria-label="Documentation contents">
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="doc-toc">Contents</button>
+  <div class="toc-scrim" hidden></div>
+  <nav class="toc" id="doc-toc" aria-label="On this page">
     <h2>On this page</h2>
     <ol>
-      <li><a href="#what">What Squish is</a></li>
-      <li><a href="#install">Install</a></li>
-      <li><a href="#quick-start">Quick start</a></li>
-      <li><a href="#popup">Inside the popup</a></li>
-      <li><a href="#on-page">On AI sites</a></li>
-      <li><a href="#tokens">The token math</a></li>
-      <li><a href="#privacy">Privacy</a></li>
-      <li><a href="#troubleshooting">Troubleshooting</a></li>
-      <li><a href="#source">Build from source</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#what">What this thing is</a></li>
+      <li><a href="#install">Getting it installed</a></li>
+      <li><a href="#first-run">Your first collage</a></li>
+      <li><a href="#pipeline">What happens to each image</a></li>
+      <li><a href="#layouts">Choosing a layout</a></li>
+      <li><a href="#budget">Budgets and model presets</a></li>
+      <li><a href="#text-mode">Text mode</a></li>
+      <li><a href="#marks">Numbers and annotations</a></li>
+      <li><a href="#auto">Auto-squish and right-click</a></li>
+      <li><a href="#output">Output and quality</a></li>
+      <li><a href="#privacy">What leaves your machine</a></li>
+      <li><a href="#limits">When not to use it</a></li>
+      <li><a href="#problems">When something breaks</a></li>
+      <li><a href="#source">Running it from source</a></li>
+      <li><a href="#faq">Questions I get</a></li>
     </ol>
   </nav>
 
   <article class="doc">
-    <span class="eyebrow">Documentation</span>
+    <span class="eyebrow">Docs</span>
     <h1>Squish documentation</h1>
     <p class="lede">
-      Squish is a browser extension that merges up to <b>12 images into one compressed collage</b>
-      before you hand them to Claude, ChatGPT or Gemini. One image instead of ten: the model still sees
-      the same screenshots, and you stop paying a separate image budget for every single one.
+      I built Squish because I kept uploading ten screenshots to Claude and watching the same
+      reference material get billed ten times over. It stitches a batch into <b>one picture</b> before
+      you send it, so the model reads one image instead of twelve.
     </p>
     <div class="facts">
-      <span>Free · MIT</span>
-      <span>Up to 12 images → 1</span>
-      <span>No image uploads</span>
+      <span>Free, MIT</span>
+      <span>12 images in, 1 out</span>
+      <span>Nothing uploaded</span>
       <span>v1.1.2</span>
     </div>
 
     <div class="btn-row">
-      <a class="btn" href="install.html">Install Squish</a>
-      <a class="btn ghost" href="https://github.com/pulakit001/squish" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      <a class="btn" href="install.html">Get the extension</a>
+      <a class="btn ghost" href="https://github.com/pulakit001/squish" target="_blank" rel="noopener noreferrer">Read the code</a>
     </div>
 
     <section id="what">
-      <h2><span class="num">01</span>What Squish is</h2>
+      <h2><span class="num">01</span>What this thing is</h2>
       <p>
-        AI models bill images by <strong>pixel dimensions</strong>, not file size. Shrinking a 4&nbsp;MB PNG to
-        300&nbsp;KB barely changes the token count, because the model still has to look at the same pixels.
-        Squish attacks the part that actually costs you: how many separate images the model reads.
+        An image costs tokens based on its pixel dimensions, not its file size. I compressed a 4 MB
+        screenshot down to 300 KB once, feeling clever, and the token count barely moved. The model
+        still had the same pixels to look at.
       </p>
-      <ul>
-        <li>It packs several images onto one canvas at a resolution that suits your chosen model.</li>
-        <li>It trims empty edges and downscales oversized images before they reach the model.</li>
-        <li>It shows an estimated before/after token count so you can decide how hard to squish.</li>
-        <li>It turns a pile of screenshots into a single attachment, so per-chat image caps stop biting.</li>
-      </ul>
-      <div class="card tip">
-        <h3>Two problems, one collage</h3>
-        <p>
-          Fewer image tokens, and fewer uploads. Many chats only accept a handful of attachments per
-          message — a 12-image collage goes in as one.
-        </p>
-      </div>
+      <p>
+        So Squish goes after the number that actually shows up on your bill: how many separate images
+        the model has to read. Put twelve screenshots into one canvas and you pay for one image, with
+        all twelve still visible. The trimming, the downscaling and the layout exist to keep that
+        single canvas inside a sensible size.
+      </p>
+      <p>
+        There is a second thing it fixes, which I did not expect to care about as much. Most chats
+        cap how many images you can attach at once. A twelve image collage goes in as one attachment,
+        so the cap stops mattering.
+      </p>
     </section>
 
     <section id="install">
-      <h2><span class="num">02</span>Install</h2>
+      <h2><span class="num">02</span>Getting it installed</h2>
       <p>
-        Squish is not in any browser store yet. You load the release zip manually, which takes about
-        30 seconds per browser. Download it once, unzip it, and keep the <code>extension</code> folder —
-        the one with <code>manifest.json</code> inside.
+        Squish is not in any store. You download the zip once, unzip it, and point your browser at
+        the folder that has <code>manifest.json</code> in it. Takes half a minute per browser and
+        you only do it once.
       </p>
       <div class="btn-row">
-        <a class="btn" href="https://github.com/pulakit001/squish/releases/download/v1.1.2/squish-extension.zip">Download squish-extension.zip</a>
+        <a class="btn" href="https://github.com/pulakit001/squish/releases/download/v1.1.2/squish-extension.zip">Download the zip</a>
       </div>
 
       <h3>Chrome, Edge, Brave, Opera</h3>
       <ol>
-        <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>, <code>brave://extensions</code>, <code>opera://extensions</code>).</li>
-        <li>Turn on <b>Developer mode</b>.</li>
-        <li>Click <b>Load unpacked</b> and pick the unzipped <code>extension</code> folder.</li>
-        <li>Pin Squish to the toolbar. Click the icon, or press <b>Ctrl+Shift+S</b> / <b>Cmd+Shift+S</b>.</li>
+        <li>Open <code>chrome://extensions</code>. On Edge, Brave or Opera it is the same address with that browser's name in front.</li>
+        <li>Flip <b>Developer mode</b> on, top right.</li>
+        <li>Hit <b>Load unpacked</b> and choose the unzipped <code>extension</code> folder.</li>
+        <li>Pin the icon so you can reach it, or use <b>Ctrl+Shift+S</b> / <b>Cmd+Shift+S</b>.</li>
       </ol>
+      <p>
+        Chrome nags about developer mode extensions on every restart. That is the price of not being
+        in the store, not a bug in Squish.
+      </p>
 
       <h3>Firefox 128 and newer</h3>
       <ol>
-        <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
-        <li>Click <b>Load Temporary Add-on…</b> and choose <code>manifest.json</code> inside the <code>extension</code> folder.</li>
-        <li>Approve the site-access prompt — without it, Squish cannot grab images from a page.</li>
+        <li>Go to <code>about:debugging#/runtime/this-firefox</code>.</li>
+        <li>Choose <b>Load Temporary Add-on</b> and pick <code>manifest.json</code> from inside <code>extension</code>.</li>
+        <li>Say yes to the site access prompt. Without it Squish cannot see images on a page.</li>
       </ol>
       <p>
-        A temporary add-on disappears when Firefox restarts. For a permanent install, zip the
-        <em>contents</em> of <code>extension/</code> with <code>manifest.json</code> at the top level and
-        submit that zip to addons.mozilla.org.
+        Temporary means temporary: it is gone when Firefox restarts. For something permanent, zip the
+        contents of <code>extension</code> with the manifest at the top level and hand that zip to
+        addons.mozilla.org. I have not gone through that review myself.
       </p>
 
-      <h3>Safari on macOS</h3>
+      <h3>Safari</h3>
       <p>
-        Safari cannot load a folder, so the extension is wrapped in a small host app first. With Xcode
-        installed, the converter does it in one command:
+        Safari will not load a folder, so the extension has to be wrapped in a small app first. If you
+        have Xcode, the converter does it in one go:
       </p>
       <pre><code>xcrun safari-web-extension-converter extension \
   --app-name Squish \
   --bundle-identifier com.snippetzlabs.squish</code></pre>
       <p>
-        Open the generated project, press <b>Run</b>, then enable Squish in <b>Safari → Settings →
-        Extensions</b> and grant it access to the sites you use. Without Xcode, the repo's
-        <code>scripts/build-safari-noxcode.sh</code> compiles the host app and extension with the Command
-        Line Tools instead; the app it produces is ad-hoc signed, so Safari needs
-        <b>Settings → Advanced → Show features for web developers</b> and
-        <b>Developer → Allow unsigned extensions</b> ticked each session.
+        Open the project it spits out, press Run, then tick Squish in Safari's Extensions settings.
+        If you do not have Xcode and do not want to download twelve gigabytes for this, run
+        <code>scripts/build-safari-noxcode.sh</code> from the repo. It compiles the same wrapper with
+        the Command Line Tools and installs it to <code>/Applications</code>.
       </p>
+      <p>
+        The no-Xcode route signs the app locally instead of with an Apple certificate, so Safari will
+        only load it with <b>Settings, Advanced, Show features for web developers</b> enabled and
+        <b>Developer, Allow unsigned extensions</b> ticked. Safari forgets that tick every time it
+        quits, so expect to redo it after a restart.
+      </p>
+
       <div class="card warn">
-        <h3>Site access matters</h3>
+        <h3>Site access is the thing people forget</h3>
         <p>
-          In Chrome-based browsers choose <em>On specific sites</em> and allow
-          <code>claude.ai</code>, <code>chatgpt.com</code> and <code>gemini.google.com</code>, or pick
-          <em>On all sites</em>. With no access, the popup still works but paste-and-drop interception
-          on those pages does not.
+          In Chromium browsers, set access to <em>On all sites</em>, or to specific sites and allow
+          <code>claude.ai</code>, <code>chatgpt.com</code> and <code>gemini.google.com</code>. With no
+          access the popup still opens and still makes collages, but it cannot catch images you paste
+          into a chat.
         </p>
       </div>
     </section>
 
-    <section id="quick-start">
-      <h2><span class="num">03</span>Quick start</h2>
-      <ol>
-        <li>Open the popup with the toolbar icon or <b>Cmd/Ctrl+Shift+S</b>.</li>
-        <li>Drop in your images — drag them onto the drop zone, paste with <b>Cmd/Ctrl+V</b>, or use <b>Grab tab</b> to capture the visible tab.</li>
-        <li>Pick a token budget and, if you care, a model preset and layout. Auto layout is a fine default.</li>
-        <li>Check the before/after estimate and the slider. If tiny text is turning to mush, raise the budget.</li>
-        <li>Copy or download the collage and paste it into your chat as one image.</li>
-      </ol>
+    <section id="first-run">
+      <h2><span class="num">03</span>Your first collage</h2>
+      <p>
+        Open the popup, drop a few images in, look at the estimate, copy the result, paste it into the
+        chat like any other image. That is the whole loop. The rest of this page is about the two dials
+        that decide whether the result is good or mush.
+      </p>
+      <p>
+        If you do not feel like thinking about either one, leave the budget on 2k and the layout on
+        auto. It gets it right most of the time.
+      </p>
     </section>
 
-    <section id="popup">
-      <h2><span class="num">04</span>Inside the popup</h2>
-
-      <h3>Adding images</h3>
-      <ul>
-        <li><b>Drag and drop</b> onto the canvas, or click the drop zone to browse files.</li>
-        <li><b>Paste</b> straight from the clipboard.</li>
-        <li><b>Grab tab</b> captures the visible area of the current tab (visible viewport only — full-page capture is not implemented).</li>
-        <li><b>Right-click</b> any image on a page → <em>Add image to Squish</em>, or <em>Squish images on this page</em> to take them all.</li>
-      </ul>
-
-      <h3>Layouts</h3>
-      <p>Pick a template or leave it on auto:</p>
-      <ul>
-        <li><b>2×2</b> — four equal cells, the classic grid.</li>
-        <li><b>3 across</b> — a single row, best for wide screenshots.</li>
-        <li><b>9 grid</b> — a square contact sheet for many small shots.</li>
-        <li><b>Contact sheet</b> — even thumbnails with consistent spacing.</li>
-        <li><b>Story</b> — a tall stack, suited to phone screenshots.</li>
-        <li><b>Auto</b> — Squish picks columns and canvas shape so you do not get a weird wide strip.</li>
-      </ul>
-
-      <h3>Token budget</h3>
+    <section id="pipeline">
+      <h2><span class="num">04</span>What happens to each image</h2>
       <p>
-        Choose roughly 500, 1k, 2k or 3.5k tokens and Squish finds the sharpest layout that fits inside
-        it. Lower budgets mean smaller collages and cheaper messages; higher budgets keep fine text
-        readable. This is the main dial — if the AI starts missing detail, move it up.
+        Nothing here is magic, and knowing the order explains most of the weird results.
       </p>
+      <ul>
+        <li><b>Decode.</b> Your file is read locally. HEIC photos go through a sandboxed converter page inside the extension because browsers cannot decode them natively. AVIF decodes natively. Everything else uses the browser's own decoder.</li>
+        <li><b>Trim.</b> Uniform borders get cut. A screenshot with 200 pixels of dead white around the content stops paying for them.</li>
+        <li><b>Downscale.</b> Anything wider or taller than the preset allows is resized before it gets laid out. This is where most of the saving comes from.</li>
+        <li><b>Lay out.</b> Cells are arranged in the columns the layout wants, with a small gutter between them and a number in the corner if you asked for one.</li>
+        <li><b>Encode.</b> The canvas is written as JPEG, WebP or PNG at whatever quality you set, then handed to the clipboard or a download.</li>
+      </ul>
+      <p>
+        Step three is also where a good collage turns bad. Twelve images squeezed into 2k tokens means
+        each one gets a small slice of the canvas, and small slices of dense text are unreadable. The
+        before/after slider exists so you can see that happening before you paste it.
+      </p>
+    </section>
 
-      <h3>Model presets</h3>
+    <section id="layouts">
+      <h2><span class="num">05</span>Choosing a layout</h2>
+      <p>
+        Auto is fine most of the time. Pick something else when the shape of your images is unusual.
+      </p>
       <div class="table-wrap">
         <table>
-          <caption>What each preset assumes about how the model reads an image.</caption>
+          <caption>What each layout is actually for.</caption>
           <thead>
-            <tr><th>Preset</th><th>Long edge</th><th>Counting</th></tr>
+            <tr><th>Layout</th><th>Use it when</th></tr>
           </thead>
           <tbody>
-            <tr><td>Claude</td><td>1568 px, about 1.15 MP</td><td>Whole-image approximation</td></tr>
-            <tr><td>GPT-4o</td><td>2048 px</td><td>512 px tiles</td></tr>
-            <tr><td>Gemini</td><td>Fit to budget</td><td>384 px tiles</td></tr>
+            <tr><td><b>2×2</b></td><td>Four similar screenshots, or you want the model to compare four things side by side.</td></tr>
+            <tr><td><b>3 across</b></td><td>Wide crops: browser windows, dashboards, code.</td></tr>
+            <tr><td><b>9 grid</b></td><td>Nine small things where the shape matters more than the detail.</td></tr>
+            <tr><td><b>Contact sheet</b></td><td>Browsing a set of photos, where even tiles matter more than any single one.</td></tr>
+            <tr><td><b>Story</b></td><td>Phone screenshots, stacked tall, the way you scrolled them.</td></tr>
+            <tr><td><b>Auto</b></td><td>Everything else. It picks columns and canvas shape together so you do not end up with a letterbox strip.</td></tr>
           </tbody>
         </table>
       </div>
-
-      <h3>Finishing touches</h3>
-      <ul>
-        <li><b>Number the pics</b> — small numbers on each cell, so "look at pic 3" means something to the model.</li>
-        <li><b>Annotate</b> — arrows, circles and labels drawn right in the popup.</li>
-        <li><b>Trim + downscale</b> — cuts empty edges and shrinks huge images automatically.</li>
-        <li><b>Before/after slider</b> — see exactly what you are trading away.</li>
-        <li><b>Per-image token breakdown</b> — spot the one screenshot that is eating the budget.</li>
-        <li><b>Output format</b> — JPEG, WebP or PNG, with a quality slider.</li>
-        <li><b>Undo, drag to reorder, start over</b> — and your workspace survives closing the popup.</li>
-      </ul>
-
-      <h3>Text mode</h3>
       <p>
-        Text mode runs OCR locally on your screenshots and gives you the extracted text. Pasting text
-        instead of an image skips image tokens entirely, which is the cheapest option when the
-        information is words rather than diagrams. It works fully offline.
-      </p>
-
-      <h3>File formats</h3>
-      <p>
-        HEIC photos from an iPhone are converted locally in a sandboxed page. AVIF decodes natively.
-        Everything else goes through the browser's own decoders.
+        You can drag to reorder before squishing. If you are going to talk about images by position,
+        reorder first, because the numbers get baked in at layout time.
       </p>
     </section>
 
-    <section id="on-page">
-      <h2><span class="num">05</span>On AI sites</h2>
+    <section id="budget">
+      <h2><span class="num">06</span>Budgets and model presets</h2>
       <p>
-        On <code>claude.ai</code>, <code>chatgpt.com</code>, <code>chat.openai.com</code> and
-        <code>gemini.google.com</code>, Squish watches for images you paste or drop. Send two or more at
-        once and it offers to merge them into a single collage before they hit the chat. Tick
-        <b>always</b> and it stops asking.
+        The budget is the main dial: roughly 500, 1k, 2k or 3.5k estimated tokens. Squish tries
+        layouts and picks the sharpest one that fits under the number you chose. Lower is cheaper and
+        smaller. Higher keeps fine text readable.
       </p>
       <p>
-        Auto-squish intercepts only what you paste or drop into the page. It never reads your
-        conversations, and it does not touch images you have already sent.
-      </p>
-    </section>
-
-    <section id="tokens">
-      <h2><span class="num">06</span>The token math</h2>
-      <p>
-        Squish estimates image cost from pixel dimensions. The numbers in the popup are
-        <strong>estimates</strong>, not a bill — every provider counts a little differently and changes
-        the rules over time.
+        The preset tells it how the model you are talking to reads pixels, because they genuinely
+        differ:
       </p>
       <div class="table-wrap">
         <table>
-          <caption>A real run recorded in the project notes: twelve images down to one collage.</caption>
+          <caption>What each preset assumes. These are approximations, not published specs.</caption>
+          <thead>
+            <tr><th>Preset</th><th>Long edge</th><th>How it counts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Claude</td><td>1568 px, around 1.15 megapixels</td><td>Whole image estimate</td></tr>
+            <tr><td>GPT-4o</td><td>2048 px</td><td>512 px tiles</td></tr>
+            <tr><td>Gemini</td><td>Fitted to budget</td><td>384 px tiles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Using the wrong preset mostly means the estimate is off, and occasionally means the collage is
+        a size the model does not love. It will not break anything.
+      </p>
+
+      <h3>The numbers from two real runs</h3>
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr><th>Run</th><th>Before</th><th>After</th><th>Saved</th></tr>
           </thead>
           <tbody>
-            <tr><td>12 images → 1 collage</td><td>18,378 tokens</td><td>1,533 tokens</td><td>92%</td></tr>
-            <tr><td>4 images → 1 collage</td><td>5,586 tokens</td><td>392 tokens</td><td>93%</td></tr>
-            <tr><td>Typical mixed batch</td><td>—</td><td>—</td><td>up to 80%</td></tr>
+            <tr><td>Twelve images into one collage</td><td>18,378</td><td>1,533</td><td>92%</td></tr>
+            <tr><td>Four images into one collage</td><td>5,586</td><td>392</td><td>93%</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        The headline claim is <b>up to 80%</b>, because that is what holds across ordinary batches.
-        Big runs of huge screenshots can do better. If you need exact figures, run the provider's own
-        tokenizer on the final collage.
+        Those are good runs. Twelve huge screenshots are the best case for this tool, which is why the
+        number on the homepage says up to 80% and not 92%. A batch of small photos saves less. Treat
+        everything in the popup as an estimate, because it is one. If you need the real number, run
+        the provider's own tokenizer on the finished collage.
       </p>
-      <div class="card warn">
-        <h3>Be honest about legibility</h3>
-        <p>
-          Squish is not trying to hide information from the model. If your screenshots are 5&nbsp;px
-          text, squishing harder makes them unreadable and the AI will miss things. Packing images into
-          one collage gets around the <em>count</em> limit, not the model's total token budget.
-        </p>
-      </div>
+    </section>
+
+    <section id="text-mode">
+      <h2><span class="num">07</span>Text mode</h2>
+      <p>
+        If the thing you are sharing is words, do not send a picture of words. Text mode runs OCR on
+        your screenshots locally and gives you the text back. Paste that into the chat and you pay for
+        text tokens, which are far cheaper than image tokens, and the model can quote it back to you
+        exactly.
+      </p>
+      <p>
+        It runs offline on a bundled Tesseract build. It is not as accurate as your eyes: tiny fonts,
+        low contrast and handwriting will come out wrong. Read what it produced before you send it.
+        Keep the image version around if the text is garbled.
+      </p>
+    </section>
+
+    <section id="marks">
+      <h2><span class="num">08</span>Numbers and annotations</h2>
+      <p>
+        Numbering puts a small digit in each cell so you can write "the third one" and have it mean
+        something. It is the cheapest way to make a collage more useful.
+      </p>
+      <p>
+        Annotations are for the times you would otherwise open an image editor: circle the error in
+        the console, arrow at the button, put a label on the column that matters. They are drawn on the
+        collage itself, so the model sees them the same as any other pixels.
+      </p>
+    </section>
+
+    <section id="auto">
+      <h2><span class="num">09</span>Auto-squish and right-click</h2>
+      <p>
+        On Claude, ChatGPT and Gemini, Squish watches the composer. Paste or drop two or more images
+        and it offers to merge them before they go in. Tick <b>always</b> the second time and it stops
+        asking. One image is never intercepted, because one image is already one image.
+      </p>
+      <p>
+        Right-click menus give you two more ways in: <em>Add image to Squish</em> on any image, and
+        <em>Squish images on this page</em> when a page has a pile of them. Both land in the popup,
+        not straight into a chat.
+      </p>
+    </section>
+
+    <section id="output">
+      <h2><span class="num">10</span>Output and quality</h2>
+      <p>
+        JPEG, WebP or PNG, plus a quality slider for the first two. JPEG is the safe default: every
+        chat accepts it and it is small. WebP is smaller at the same quality but some pipelines
+        re-encode it. PNG only makes sense when you need hard edges and exact colours, and it is
+        usually the biggest of the three.
+      </p>
+      <p>
+        The quality slider changes file size, not really token cost. Token cost follows pixel
+        dimensions, which the budget already decided. If the collage is too expensive, lower the
+        budget, not the quality.
+      </p>
     </section>
 
     <section id="privacy">
-      <h2><span class="num">07</span>Privacy</h2>
-      <ul>
-        <li><b>No image uploads.</b> There is no Squish server that ever sees your pictures. Merging, trimming, resizing and OCR all run in your browser.</li>
-        <li><b>Local storage.</b> Images sit in IndexedDB on your device so the workspace survives closing the popup. Start over or clear the extension's data to remove them.</li>
-        <li><b>Anonymous counts.</b> The only thing that leaves your device is a tiny usage event: a random id, the event (installed / opened / collage made), the day, the version and the browser. No images, no file names, no URLs, no text, no account.</li>
-        <li><b>Opt out.</b> Turn it off in the popup under <b>Tools → Send anonymous usage counts</b>.</li>
-        <li><b>The collage itself</b> only goes somewhere when you paste it into a chat — that part is between you and the provider.</li>
-      </ul>
+      <h2><span class="num">11</span>What leaves your machine</h2>
       <p>
-        Source is MIT licensed, so you can read every line before trusting any of this:
-        <a href="https://github.com/pulakit001/squish" target="_blank" rel="noopener noreferrer">github.com/pulakit001/squish</a>.
+        The images do not. There is no Squish server with a folder of your screenshots in it. Merging,
+        trimming, resizing and OCR all happen in the browser, and the files sit in IndexedDB on your
+        own disk so the popup can close without losing your work.
+      </p>
+      <p>
+        The collage leaves your machine when you paste it into a chat. That part is between you, the
+        provider and whatever is in the picture, same as any other upload.
+      </p>
+      <p>
+        There is one small thing I do collect: an anonymous usage ping so I can tell whether anyone
+        uses this. A random id, the event (installed, opened, collage made), the day, the version and
+        the browser. No images, no file names, no page addresses, no text, no account. You can turn it
+        off in the popup under <b>Tools, Send anonymous usage counts</b>, and it fails quietly if the
+        network is down.
+      </p>
+      <p>
+        To wipe local data, use <b>Start over</b>, or clear the extension's storage from your browser's
+        extension page. MIT licence, so you can read the source instead of trusting me.
       </p>
     </section>
 
-    <section id="troubleshooting">
-      <h2><span class="num">08</span>Troubleshooting</h2>
+    <section id="limits">
+      <h2><span class="num">12</span>When not to use it</h2>
+      <p>
+        Squish is not trying to hide anything from the model. It changes how many images you send, not
+        how much detail survives. So:
+      </p>
+      <ul>
+        <li><b>Dense text at small sizes.</b> A 4k screenshot of a spreadsheet squeezed into 500 tokens is a grey rectangle. Use text mode.</li>
+        <li><b>Images the model needs to read precisely.</b> Signatures, small print, serial numbers. Send those on their own, full size.</li>
+        <li><b>One image.</b> A collage of one is just an image that went through an extra step.</li>
+        <li><b>Full page captures.</b> Grab tab only takes what is on screen. If you need the whole page scrolling, that is still on the list of things not built yet.</li>
+      </ul>
+    </section>
+
+    <section id="problems">
+      <h2><span class="num">13</span>When something breaks</h2>
       <details>
-        <summary>The popup opens but nothing happens on Claude, ChatGPT or Gemini</summary>
+        <summary>Nothing happens when I paste on Claude or ChatGPT</summary>
         <p>
-          The extension needs site access for those domains. Open the browser's extension page, find
-          Squish, and set site access to <em>On all sites</em> or add the three domains explicitly. Then
-          reload the AI tab — content scripts only attach on a fresh page load.
+          Site access. Open the extension page, find Squish, allow the three chat domains or all sites,
+          then reload the chat tab. Content scripts only attach on a fresh page load, so an already
+          open tab will keep ignoring you.
         </p>
       </details>
       <details>
-        <summary>Pasted images are not intercepted</summary>
+        <summary>It merged my images without asking</summary>
         <p>
-          Auto-squish offers to merge when you paste or drop <em>two or more</em> images at once. A
-          single image is left alone. If you previously ticked <b>always</b>, merges happen without the
-          prompt — untick it in the popup to bring the question back.
+          You ticked <b>always</b> at some point. Open the popup, find the auto-squish setting, untick
+          it. The prompt comes back.
         </p>
       </details>
       <details>
-        <summary>The collage looks blurry and the AI misses detail</summary>
+        <summary>The collage is unreadable</summary>
         <p>
-          Raise the token budget, switch the model preset to the model you are actually talking to, and
-          check the before/after slider. Text mode is often better than any collage when the content is
-          plain text.
+          Raise the budget, check you picked the right model preset, and drag the before/after slider
+          to see what you are actually losing. If the source images were already small, squishing them
+          again only makes it worse.
         </p>
       </details>
       <details>
         <summary>Firefox forgot the extension after a restart</summary>
         <p>
-          Temporary add-ons are removed on restart by design. Re-load it from
-          <code>about:debugging</code>, or zip the contents of <code>extension/</code> and submit it to
-          addons.mozilla.org for a permanent install.
+          That is how temporary add-ons work. Load it again from <code>about:debugging</code>, or
+          publish it to addons.mozilla.org for a permanent install.
         </p>
       </details>
       <details>
-        <summary>Squish disappeared from Safari</summary>
+        <summary>Squish vanished from Safari</summary>
         <p>
-          An ad-hoc signed Safari app needs <b>Developer → Allow unsigned extensions</b> ticked, and
-          Safari resets that preference when it quits. Re-tick it, then re-enable Squish in
-          <b>Settings → Extensions</b>.
+          Ad-hoc signed apps need <b>Allow unsigned extensions</b> ticked, and Safari resets that when
+          it quits. Re-tick it, then re-enable Squish under Extensions. If the Extensions list shows
+          Squish twice, you have two copies registered: delete the one you are not using and run
+          <code>lsregister</code> on the remaining app.
         </p>
       </details>
       <details>
         <summary>HEIC photos will not load</summary>
         <p>
-          HEIC conversion runs in a sandboxed extension page. If the browser blocks extension pages
-          from running scripts (a strict policy or an enterprise profile), conversion fails — convert the
-          photo to JPEG first.
+          Conversion runs in a sandboxed extension page. If your browser profile blocks scripts on
+          extension pages, which some managed profiles do, that page cannot run. Convert to JPEG first
+          and it will go through.
+        </p>
+      </details>
+      <details>
+        <summary>The workspace is empty after an update</summary>
+        <p>
+          Reloading an unpacked extension keeps its IndexedDB. Removing and re-adding it usually wipes
+          it. If the images matter, download the collage before you remove anything.
         </p>
       </details>
     </section>
 
     <section id="source">
-      <h2><span class="num">09</span>Build from source</h2>
+      <h2><span class="num">14</span>Running it from source</h2>
       <p>
-        Plain JavaScript: no build step, no framework, no third-party scripts, no CDN calls at runtime.
-        Clone the repo, load the <code>extension</code> folder unpacked, and edits take effect on reload.
+        Plain JavaScript. No build step, no framework, no third party scripts, nothing fetched from a
+        CDN at runtime. Clone it, load the folder unpacked, edit, reload.
       </p>
       <pre><code>git clone https://github.com/pulakit001/squish.git
 cd squish
@@ -748,58 +839,75 @@ cd squish
 # Firefox:  about:debugging → Load Temporary Add-on → extension/manifest.json</code></pre>
       <div class="table-wrap">
         <table>
-          <caption>Repository layout.</caption>
+          <caption>Where things live.</caption>
           <thead>
-            <tr><th>Path</th><th>What lives there</th></tr>
+            <tr><th>Path</th><th>What it does</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>extension/manifest.json</code></td><td>MV3 config, permissions, keyboard shortcut</td></tr>
-            <tr><td><code>extension/popup.*</code></td><td>The whole popup UI</td></tr>
+            <tr><td><code>extension/manifest.json</code></td><td>MV3 config, permissions, the keyboard shortcut</td></tr>
+            <tr><td><code>extension/popup.*</code></td><td>The entire UI: markup, styles, wiring</td></tr>
             <tr><td><code>extension/collage.js</code></td><td>Layout engine, trimming, token math, annotations</td></tr>
-            <tr><td><code>extension/content.js</code></td><td>Paste and drop interception on AI sites</td></tr>
-            <tr><td><code>extension/background.js</code></td><td>Context menus and pending images</td></tr>
-            <tr><td><code>extension/db.js</code></td><td>IndexedDB workspace persistence</td></tr>
-            <tr><td><code>extension/ocr.js</code></td><td>Local Tesseract OCR for text mode</td></tr>
-            <tr><td><code>extension/sandbox.html</code></td><td>Local HEIC converter</td></tr>
-            <tr><td><code>extension/vendor/</code></td><td>Bundled Tesseract and heic2any, offline</td></tr>
+            <tr><td><code>extension/content.js</code></td><td>Catches pasted and dropped images on the chat sites</td></tr>
+            <tr><td><code>extension/background.js</code></td><td>Context menus and images waiting to be picked up</td></tr>
+            <tr><td><code>extension/db.js</code></td><td>IndexedDB, so the workspace survives a closed popup</td></tr>
+            <tr><td><code>extension/ocr.js</code></td><td>Local Tesseract for text mode</td></tr>
+            <tr><td><code>extension/sandbox.html</code></td><td>Sandboxed page that converts HEIC</td></tr>
+            <tr><td><code>extension/vendor/</code></td><td>Bundled Tesseract and heic2any, committed so it works offline</td></tr>
             <tr><td><code>scripts/package-extension.sh</code></td><td>Builds the release zip</td></tr>
-            <tr><td><code>scripts/build-safari.sh</code></td><td>Safari wrapper via Xcode's converter</td></tr>
-            <tr><td><code>scripts/build-safari-noxcode.sh</code></td><td>Safari wrapper using only the Command Line Tools</td></tr>
+            <tr><td><code>scripts/build-safari.sh</code></td><td>Safari wrapper through Xcode's converter</td></tr>
+            <tr><td><code>scripts/build-safari-noxcode.sh</code></td><td>Same wrapper with only the Command Line Tools</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        The bundled OCR and HEIC libraries are Apache-2.0 and MIT licensed; the notices ship in
-        <code>extension/vendor/NOTICE.txt</code>.
+        The OCR and HEIC libraries are Apache-2.0 and MIT, and the notices ship in
+        <code>extension/vendor/NOTICE.txt</code>. If you find a bug,
+        <a href="https://github.com/pulakit001/squish/issues" target="_blank" rel="noopener noreferrer">open an issue</a>.
+        I read them.
+      </p>
+
+      <h3>Version notes</h3>
+      <p>
+        <b>1.1.2</b> is what the download gives you today. Working, not finished: no store listings,
+        no full page capture, no batch export, no one-click Firefox build, no notarized Safari app.
+        Those are listed here because pretending otherwise wastes your time.
       </p>
     </section>
 
     <section id="faq">
-      <h2><span class="num">10</span>FAQ</h2>
+      <h2><span class="num">15</span>Questions I get</h2>
       <details open>
-        <summary>Is Squish free?</summary>
-        <p>Yes. Free, MIT licensed, no account, no pro tier. There is nothing to sign into.</p>
+        <summary>Is it really free?</summary>
+        <p>Yes. MIT licence, no account, no pro tier, nothing to sign into. If it saves you credits, that was the point.</p>
       </details>
       <details>
         <summary>Does it work offline?</summary>
         <p>
-          Yes. Merging, OCR and conversion run locally, so the popup works with no connection. Only the
-          optional anonymous usage count needs the network, and it fails quietly.
+          Yes. The collage, the OCR and the HEIC conversion all run locally. Only the anonymous usage
+          ping needs a network, and it gives up quietly.
         </p>
       </details>
       <details>
         <summary>Will a collage confuse the model?</summary>
         <p>
-          Numbered cells and a clean layout keep it readable. Squish lets you number each pic so you can
-          refer to "pic 3" and be understood. Dense text at a tiny size is still dense text — raise the
-          budget or use text mode.
+          Numbered cells and a sane layout keep it readable, and the numbering gives you a way to
+          point at a specific image. Past a certain compression level every model starts guessing,
+          which is what the budget is for.
         </p>
       </details>
       <details>
-        <summary>Where do I report a bug?</summary>
+        <summary>Can I use it on other chat sites?</summary>
         <p>
-          <a href="https://github.com/pulakit001/squish/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>.
-          It is maintained by one person at Snippetz Labs, and issues are actually read.
+          The popup works anywhere. The paste interception is wired to Claude, ChatGPT and Gemini
+          because those are the ones I use. Adding another site is a few lines in the manifest, and
+          the code is right there.
+        </p>
+      </details>
+      <details>
+        <summary>Why twelve?</summary>
+        <p>
+          Past twelve the cells get small enough that most screenshots stop being readable at any
+          useful budget. It is a limit on usefulness, not a technical one.
         </p>
       </details>
     </section>
@@ -815,6 +923,35 @@ cd squish
     <a href="https://github.com/pulakit001/squish/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>
   </span>
 </footer>
+
+<script>
+  (function () {
+    var toggle = document.querySelector(".toc-toggle");
+    var scrim = document.querySelector(".toc-scrim");
+    var toc = document.getElementById("doc-toc");
+    if (!toggle || !scrim || !toc) return;
+    scrim.hidden = false;
+
+    function setOpen(open) {
+      document.body.classList.toggle("toc-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(!document.body.classList.contains("toc-open"));
+    });
+    scrim.addEventListener("click", function () { setOpen(false); });
+    toc.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setOpen(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) setOpen(false);
+    });
+  })();
+</script>
 
 </body>
 </html>

@@ -187,17 +187,16 @@
   .top {
     position: relative;
     z-index: 1;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    gap: 14px;
     width: min(1040px, calc(100% - 40px));
     margin: 0 auto;
     padding: 18px 0 0;
   }
 
-  .top-nav { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .top-nav { grid-column: 3; justify-self: end; display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
   .top-nav a {
     display: inline-flex;
     align-items: center;
@@ -216,7 +215,13 @@
   .top-nav a:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
   .top-nav a:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
-  .brand { display: inline-flex; align-items: center; gap: 9px; }
+  @media (max-width: 700px) {
+    .top { grid-template-columns: 1fr; justify-items: center; gap: 10px; }
+    .brand { grid-column: 1; }
+    .top-nav { grid-column: 1; justify-self: center; }
+  }
+
+  .brand { grid-column: 2; justify-self: center; display: inline-flex; align-items: center; gap: 9px; }
   .brand img:not(.brand-icon) { display: block; width: 146px; height: auto; }
   .brand-icon { display: none; width: 30px; height: 30px; flex: none; }
 
