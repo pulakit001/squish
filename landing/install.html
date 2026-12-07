@@ -202,8 +202,14 @@
       border-radius: 2px;
       background: var(--ink);
     }
+    .menu-btn .bars::before, .menu-btn .bars::after { transition: transform .2s ease, top .2s ease, bottom .2s ease; }
     .menu-btn .bars::before { top: 0; }
     .menu-btn .bars::after { bottom: 0; }
+    .menu-btn { z-index: 76; }
+    body.menu-open .menu-btn .bars::before { top: 4.25px; transform: rotate(45deg); }
+    body.menu-open .menu-btn .bars::after { bottom: 4.25px; transform: rotate(-45deg); }
+    body.menu-open .menu-btn .menu-label { display: none; }
+    body.menu-open { overflow: hidden; }
 
     .top-nav {
       position: fixed;
@@ -864,6 +870,7 @@
     function setMenu(open) {
       document.body.classList.toggle("menu-open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     }
 
     btn.addEventListener("click", function () {
